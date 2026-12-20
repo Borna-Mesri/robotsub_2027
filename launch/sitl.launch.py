@@ -1,9 +1,9 @@
-"""Local SITL only: real Graey bridge, supervisor and GUI plus synthetic inputs."""
+"""Local SITL only: real Graey bridge and supervisor plus synthetic inputs."""
 from pathlib import Path
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
-from launch.conditions import UnlessCondition, IfCondition
+from launch.conditions import UnlessCondition
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
@@ -53,5 +53,4 @@ def generate_launch_description():
                  'waypoint_north_m': ParameterValue(north, value_type=float),
                  'waypoint_east_m': ParameterValue(east, value_type=float),
                  'result_file': LaunchConfiguration('result_file')}], output='screen'),
-        Node(package='robotx_graey_2026', executable='gui_node', name='gui_node', output='screen'),
     ])

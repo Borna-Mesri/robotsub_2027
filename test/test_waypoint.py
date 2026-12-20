@@ -1,8 +1,8 @@
+"""Tests for the kept waypoint_logic module (RobotX GPS waypoint run). GUI API tests were removed with the GUI."""
 import copy
 import math
 import unittest
 from robotx_graey_2026.api.navigation.waypoint_logic import WaypointRun, ne_to_geo, geo_to_ne, validate_plan
-from robotx_graey_2026.api.gui.waypoint_api import WaypointAPI
 
 
 class WaypointTests(unittest.TestCase):
@@ -262,29 +262,5 @@ class WaypointTests(unittest.TestCase):
         self.dive()
         self.assertAlmostEqual(self.run.surface_down,7.)
         self.assertAlmostEqual(self.run.target[2],7.5)
-
-    def test_review_token_expiry_motion_and_duplicate(self):
-        api = WaypointAPI(clock=lambda:self.now)
-        streams = {k:dict(age=0.,data=v) for k,v in dict(
-            heartbeat=dict(armed=False), supervisor=dict(configuration_verified=True,mode='Active',surfaced=True),
-            local=dict(ned=[0.,0.,0.]),cube_origin=dict(lat=self.origin[0],lon=self.origin[1],alt=0.)).items()}
-        nav = dict(session=1,streams=streams,cube_estimate=dict(valid=True,lat=self.origin[0],lon=self.origin[1],heading_deg=0.))
-        streams['bridge']=dict(age=0.,data=dict(enabled=True,estimator_health=dict(usable=True),map_transform=dict(origin=self.origin[:2])))
-        p = api.preview(dict(self.plan,mode='surface',alignment_corridor_confirmed=True),nav)
-        item, duplicate = api.consume(p['plan_id'],nav)
-        self.assertFalse(duplicate)
-        altitude_update = copy.deepcopy(nav)
-        altitude_update['streams']['cube_origin']['data']['alt'] = 15.
-        self.assertFalse(api.consume(p['plan_id'], altitude_update)[1])
-        horizontal_update = copy.deepcopy(nav)
-        horizontal_update['streams']['cube_origin']['data']['lat'] += .000001
-        with self.assertRaises(ValueError): api.consume(p['plan_id'], horizontal_update)
-        self.now=31.
-        with self.assertRaises(ValueError): api.consume(p['plan_id'],nav)
-        self.now=0.; changed=copy.deepcopy(nav);changed['session']=2
-        with self.assertRaises(ValueError): api.consume(p['plan_id'],changed)
-        item['run_id']='started'
-        self.assertTrue(api.consume(p['plan_id'],changed)[1])
-
 
 if __name__ == '__main__': unittest.main()

@@ -5,22 +5,6 @@ telemetry_gateway:
     mavlink: "udpout:127.0.0.1:14551"
     stream_ids: [24, 29, 30, 32, 33, 49, 65, 137, 143, 193]
     stream_hz: [10.0, 10.0, 20.0, 20.0, 10.0, 1.0, 10.0, 10.0, 10.0, 5.0]
-gui_node:
-  ros__parameters:
-    port: 8090
-competition_link_node:
-  ros__parameters:
-    ocs_host: "auto"
-    # Optional known team-router addresses, e.g. ocs_fallback_hosts: ["10.0.0.10"]
-    ocs_discovery_port: 37565
-    ocs_port: 37564
-    team_id: "ASTA"
-    outbox_path: "/root/robotx_ws/logs/competition-outbox.sqlite3"
-radio_mission_node:
-  ros__parameters:
-    gui_port: 8090
-    mission_dir: "/root/robotx_ws/missions/radio"
-
 dvl_node:
   ros__parameters:
     ip: "192.168.2.10"
@@ -32,10 +16,6 @@ vn100_node:
     baud: 115200
     flip_180: true
     yaw_offset_deg: 0.0
-led_node:
-  ros__parameters:
-    port: "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0"
-    baud: 115200
 kill_switch:
   ros__parameters:
     kill_channel: 10
@@ -56,3 +36,14 @@ nav_ekf_bridge:
     pressure_message: "SCALED_PRESSURE3"
     fixed_local_navigation: true
     heading_reference_validated: false
+waypoint_mission:
+  ros__parameters:
+    # RoboSub waypoint mission (no GPS). Each leg is forward, right, depth in metres,
+    # relative to the pose and depth captured at mission start. Use floats (1.0, not 1).
+    # TODO(handbook): replace with real task positions once the 2027 handbook is out.
+    depth: 1.0              # dive / return-home depth
+    gate_forward: 0.0       # TODO(handbook): metres to the gate; 0.0 skips the gate leg
+    waypoints: [3.0, 0.0, 1.0,  3.0, 2.0, 1.0]
+    max_depth_m: 3.0
+    max_range_m: 30.0
+    state_timeout: 60.0

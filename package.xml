@@ -2,7 +2,7 @@
 <package format="3">
   <name>robotx_graey_2026</name>
   <version>0.1.0</version>
-  <description>Team Inspiration - Graey UUV - RobotX 2026</description>
+  <description>Team Inspiration - Graey AUV - RoboSub 2027</description>
   <maintainer email="chm018@ucsd.edu">Chris</maintainer>
   <license>MIT</license>
   <exec_depend>rclpy</exec_depend>

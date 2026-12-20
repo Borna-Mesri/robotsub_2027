@@ -65,25 +65,6 @@ with ProcessOwnership('bridge'):
 
 
 class ProcessDisplayTests(unittest.TestCase):
-    def test_gui_spawn_cannot_bypass_core_ownership(self):
-        tree = ast.parse((ROOT / 'robotx_graey_2026/api/gui/gui_node.py').read_text())
-        names = {'GROUPS', 'CAMERA', 'CORE_MANAGED_GROUPS', 'CORE_MANAGED_EXECUTABLES'}
-        nodes = [n for n in tree.body if
-                 (isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and
-                  t.id in names for t in n.targets)) or
-                 (isinstance(n, ast.FunctionDef) and n.name == 'spawn')]
-        process = Mock(DEVNULL=-3, STDOUT=-2)
-        ns = dict(os=os, subprocess=process)
-        exec(compile(ast.Module(body=nodes, type_ignores=[]), 'gui_node.py', 'exec'), ns)
-        for name in ('dvl_node', 'vn100_node', 'fused_nav_bridge', 'nav_ekf_bridge', 'navigation_supervisor'):
-            for argv in (['ros2', 'run', 'robotx_graey_2026', name],
-                         ['/usr/bin/python3', '/install/lib/robotx_graey_2026/'+name]):
-                with self.subTest(argv=argv), self.assertRaises(ValueError):
-                    ns['spawn'](argv)
-        process.Popen.assert_not_called()
-        ns['spawn'](['ros2', 'run', 'robotx_graey_2026', 'pole_tracker'])
-        process.Popen.assert_called_once()
-
     def test_wrappers_and_shell_strings_not_counted_as_nodes(self):
         with tempfile.TemporaryDirectory() as root:
             rows = {
@@ -96,22 +77,6 @@ class ProcessDisplayTests(unittest.TestCase):
                 d = Path(root) / str(pid); d.mkdir()
                 (d / 'cmdline').write_bytes(('\0'.join(args)+'\0').encode())
             self.assertEqual(executable_pids('nav_ekf_bridge', root), [10002, 10003])
-
-    def test_gui_backend_rejects_start_and_stop_before_process_actions(self):
-        tree = ast.parse((ROOT / 'robotx_graey_2026/api/gui/gui_node.py').read_text())
-        # Execute the actual handler; no ROS, HTTP server or vehicle connection.
-        handler = next(n for n in tree.body if isinstance(n, ast.ClassDef)
-                       and any(isinstance(f, ast.FunctionDef) and f.name == 'do_GET' for f in n.body))
-        ns = dict(BaseHTTPRequestHandler=object, urlparse=urlparse, parse_qs=parse_qs,
-                  CORE_MANAGED_GROUPS={'nav'}, spawn=Mock(), pids_for=Mock())
-        exec(compile(ast.Module(body=[handler], type_ignores=[]), 'gui_node.py', 'exec'), ns)
-        for action in ('start', 'stop'):
-            h = ns[handler.name]()
-            h.path = '/api/'+action+'?group=nav'
-            h.reply_json = Mock()
-            h.do_GET()
-            self.assertEqual(h.reply_json.call_args.args[0], 409)
-        ns['spawn'].assert_not_called(); ns['pids_for'].assert_not_called()
 
     def test_launch_does_not_respawn_stateful_bridge(self):
         tree = ast.parse((ROOT / 'launch/core.launch.py').read_text())

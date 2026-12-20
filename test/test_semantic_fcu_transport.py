@@ -73,30 +73,3 @@ class SemanticTransportTests(unittest.TestCase):
         message=SemanticMessage('TUNNEL',43,191,4,dict(
             target_system=3,target_component=201,payload_length=3,payload=[1,2,3]))
         self.assertEqual(bytes(message.payload)[:message.payload_length],b'\x01\x02\x03')
-
-    def test_gui_uses_bounded_sensor_snapshots_not_duplicate_full_rate_topics(self):
-        root=Path(__file__).parents[1]/'robotx_graey_2026/api'
-        gui=(root/'gui/gui_node.py').read_text(encoding='utf-8')
-        vn=(root/'navigation/vn100_node.py').read_text(encoding='utf-8')
-        dvl=(root/'navigation/dvl_node.py').read_text(encoding='utf-8')
-        self.assertIn("'/graey/vn100/gui'",gui)
-        self.assertIn("'/graey/dvl/sample'",gui)
-        for topic in ('/graey/vn100/imu','/graey/vn100/heading',
-                      '/graey/dvl/velocity','/graey/dvl/valid','/graey/dvl/altitude'):
-            self.assertNotIn(topic,gui)
-        self.assertIn("'/graey/vn100/gui'",vn)
-        self.assertIn('received_monotonic=time.monotonic()',vn)
-        self.assertIn('altitude=altitude',dvl)
-        self.assertIn('received_monotonic=time.monotonic()',dvl)
-
-    def test_gui_uses_crusader_cadence_navigation_projection(self):
-        root=Path(__file__).parents[1]/'robotx_graey_2026/api'
-        gui=(root/'gui/gui_node.py').read_text(encoding='utf-8')
-        supervisor=(root/'navigation/navigation_supervisor.py').read_text(encoding='utf-8')
-        self.assertIn("'/graey/navigation/gui_snapshot'",gui)
-        self.assertNotIn("create_subscription(String, '/graey/navigation/bridge_status'",gui)
-        self.assertIn("create_timer(.5,self.publish_gui)",supervisor)
-        self.assertIn("'/graey/navigation/gui_snapshot'",supervisor)
-
-
-if __name__=='__main__':unittest.main()

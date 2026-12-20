@@ -19,3 +19,4 @@ sitl/run/
 *.bak*
 *.save
 *~
+docs/private/

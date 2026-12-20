@@ -1,4 +1,4 @@
-"""Graey core stack: status LEDs, kill switch, DVL/VN-100 navigation, and the GUI.
+"""Graey core stack (RoboSub 2027): kill switch, DVL/VN-100 navigation, telemetry.
 
 MAVProxy is NOT started here - it owns the Pixhawk serial port and must be
 running first. On Graey both are systemd services (graey-mavproxy, graey-ros),
@@ -12,28 +12,19 @@ not. Its position starts at zero, so recovery requires frame revalidation.
 ros2 launch does NOT restart a dead node on its own, and
 graey-ros.service only restarts when the launch PROCESS exits - so before this, one
 node crashing left a permanent hole in the stack while everything else kept running.
-That is how pixhawk_led_node stayed down after QGC had already recovered on
-2026-08-07. Restart=always covers the service; this covers the nodes inside it.
+Restart=always covers the service; this covers the nodes inside it.
 """
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
-from launch.conditions import IfCondition, UnlessCondition
+from launch.conditions import IfCondition
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from ament_index_python.packages import get_package_share_directory
 import os
-import json
 
 PKG = 'robotx_graey_2026'
 
-# ---- THE SE COMPETITION DIVE (13 Nov 2026) ---------------------------------------------------
-# Chris Simple Dive moves 1 m along its starting heading. With no fixed colours in
-# the plan, the executor generates one resource/circle pair for this run.
-SE_DIVE_DEPTH_M = 1.0        # metres below the captured start depth
-SE_DIVE_HOLD_S = 10.0        # seconds at target depth before surfacing
-SE_DIVE_REPORT_HOLD_S = 60.0 # after surfacing: armed, thrusters idle, AUTO on Task 2 until the
-                             # colour report has gone out, at most this long; then disarm + kill
 RESPAWN = {'respawn': True, 'respawn_delay': 2.0}
 
 
@@ -41,12 +32,6 @@ def generate_launch_description():
     config=LaunchConfiguration('params_file')
     return LaunchDescription([
         DeclareLaunchArgument('params_file',default_value=os.path.join(get_package_share_directory(PKG),'config','graey_params.yaml')),
-        DeclareLaunchArgument('gcs_bridge_enabled',default_value='true'),
-        DeclareLaunchArgument('gcs_port',default_value='14559'),
-        DeclareLaunchArgument('communications_enabled',default_value='true'),
-        DeclareLaunchArgument('radio_mission_enabled',default_value='false',
-            description='Enable the Cube-routed RFD mission/RunStart endpoint during RFD operation'),
-        DeclareLaunchArgument('ocs_host',default_value='auto'),
         DeclareLaunchArgument('continuous_fusion', default_value='true',
             description='Pressure-gated external odometry; disabled pending commissioning'),
         DeclareLaunchArgument('surface_pressure_hpa', default_value='0.0',
@@ -55,19 +40,11 @@ def generate_launch_description():
             description='Permit output only after automatic north alignment and sensor/profile checks'),
         DeclareLaunchArgument('mission_commissioned', default_value='false',
             description='Enable supervisor after live Cube fusion and mission checks'),
-        DeclareLaunchArgument('waypoint_enabled', default_value='0',
-            description='Set 1 to expose live waypoint execution after commissioning; readiness gates still apply'),
-        DeclareLaunchArgument('rc_simple_dive_enabled',default_value='false',
-            description='Wait for an SE low-to-high edge, then run the adapted Chris Simple Dive onboard'),
+        DeclareLaunchArgument('waypoint_mission_enabled',default_value='false',
+            description='Start the RoboSub waypoint mission (waits for RC start; dry_run stays true unless set)'),
+        DeclareLaunchArgument('dry_run',default_value='true',
+            description='Mission dry run: print the plan only. Set false ONLY in the water with a person on the kill'),
         Node(package=PKG, executable='telemetry_gateway', name='telemetry_gateway', parameters=[config],output='screen', **RESPAWN),
-        Node(package=PKG, executable='competition_link_node',name='competition_link_node',
-             condition=IfCondition(LaunchConfiguration('communications_enabled')),
-             parameters=[config,{'ocs_host':LaunchConfiguration('ocs_host')}],output='screen',**RESPAWN),
-        Node(package=PKG, executable='radio_mission_node',name='radio_mission_node',
-             condition=IfCondition(LaunchConfiguration('radio_mission_enabled')),
-             parameters=[config],output='screen',**RESPAWN),
-        Node(package=PKG, executable='led_node', name='led_node', parameters=[config],output='screen', **RESPAWN),
-        Node(package=PKG, executable='pixhawk_led_node', name='pixhawk_led_node', parameters=[config],output='screen', **RESPAWN),
         # Belongs in the CORE stack, not the mission: SA must kill whether or not a
         # mission happens to be loaded.
         Node(package=PKG, executable='kill_switch', name='kill_switch', parameters=[config],output='screen', **RESPAWN),
@@ -86,23 +63,12 @@ def generate_launch_description():
                  'vehicle_validation_complete': ParameterValue(LaunchConfiguration('mission_commissioned'), value_type=bool),
                  'continuous_fusion': ParameterValue(
                  LaunchConfiguration('continuous_fusion'), value_type=bool)}], output='screen', **RESPAWN),
-        # Adapted from prequal's SE gesture.  This is the production waypoint /
-        # DiveSpin executor: no Chris radio owner, component IDs or parallel stack.
-        # A held-high SE cannot start it; the process must observe low then high.
+        # RoboSub waypoint mission. Off by default; it waits for an RC start edge and
+        # stays in dry_run unless dry_run:=false is passed. Waypoints come from params_file.
         Node(package=PKG,executable='waypoint_mission',name='waypoint_mission',
-             condition=IfCondition(LaunchConfiguration('rc_simple_dive_enabled')),
-             parameters=[config,{
-                 'plan_json':ParameterValue(json.dumps(dict(kind='dive_spin',operator_kind='dive_here',
-                     mode='surface',map='local',competition=True,spin=False,
-                     hold_s=SE_DIVE_HOLD_S,
-                     report_hold_s=SE_DIVE_REPORT_HOLD_S,dive=dict(depth_m=SE_DIVE_DEPTH_M))), value_type=str),
-                 'commissioned':True,'rc_start':True,
-                 'rc_start_channel':9,'rc_high':1700,
-             }],output='screen',**RESPAWN),
-        Node(package=PKG,executable='gcs_bridge',name='gcs_bridge',
-             condition=IfCondition(LaunchConfiguration('gcs_bridge_enabled')),
-             arguments=['--port',LaunchConfiguration('gcs_port')],output='screen',**RESPAWN),
-        Node(package=PKG, executable='gui_node', name='gui_node', parameters=[config],output='screen',
-             additional_env={'GRAEY_WAYPOINT_ENABLED': LaunchConfiguration('waypoint_enabled')}, **RESPAWN),
+             condition=IfCondition(LaunchConfiguration('waypoint_mission_enabled')),
+             parameters=[config,{'rc_start':True,
+                 'dry_run':ParameterValue(LaunchConfiguration('dry_run'),value_type=bool)}],
+             output='screen',respawn=False),
     ])
 
