@@ -47,3 +47,30 @@ waypoint_mission:
     max_depth_m: 3.0
     max_range_m: 30.0
     state_timeout: 60.0
+robosub_mission:
+  ros__parameters:
+    # RoboSub run built from the 2026 handbook. TODO(handbook): re-check for 2027.
+    depth: 1.0              # mission depth below the start depth
+    gate_forward: 4.0       # TODO(on site): metres from the start to the gate plane
+    role: survey_repair     # survey_repair | search_rescue
+    role_side: left         # TODO(on site): gate half showing our role image
+    gate_heading_deg: -1.0  # TODO(on site): compass heading through the gate; <0 = use start heading
+    style_quarter_turns: 4
+    style_direction: 1
+    past_gate_m: 1.0
+    tasks: [gate, style, return_home]
+    state_timeout: 60.0
+camera_forward:
+  ros__parameters:
+    name: forward
+    mxid: "14442C1031B3BFD200"   # TODO(verify): swap with camera_down if the views are reversed
+    width: 640
+    height: 360
+    fps: 15.0
+camera_down:
+  ros__parameters:
+    name: down
+    mxid: "14442C10C1B6BED200"
+    width: 640
+    height: 360
+    fps: 15.0

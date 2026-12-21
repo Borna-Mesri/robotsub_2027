@@ -1,4 +1,7 @@
-FROM ultralytics/ultralytics:latest-jetson-jetpack6
+# Base image comes from config/<vehicle>/base_image (see scripts/build_image.sh).
+# Pinned by digest so rebuilds are reproducible. Graey: JetPack 6 (L4T R36).
+ARG BASE_IMAGE=ultralytics/ultralytics:8.4.104-jetson-jetpack6@sha256:cf694c3e5f96f2339b7607b59469c4ecef1ee6dbd949a9fe90d1b477d8f33a4b
+FROM ${BASE_IMAGE}
 ENV DEBIAN_FRONTEND=noninteractive
 ENV ROS_DISTRO=humble
 
@@ -15,14 +18,15 @@ RUN curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
  && apt-get update && apt-get install -y \
       ros-humble-ros-base ros-humble-cv-bridge ros-humble-vision-opencv \
       ros-humble-image-transport ros-humble-rosbag2 ros-humble-rosbag2-storage-default-plugins \
+      ros-humble-foxglove-bridge \
       python3-colcon-common-extensions python3-rosdep \
     && rm -rf /var/lib/apt/lists/*
 
 RUN pip3 install --no-cache-dir \
-      "depthai<3" pymavlink MAVProxy pyserial future pyyaml
+      depthai==2.32.0.0 pymavlink==2.4.49 MAVProxy==1.8.74 pyserial future pyyaml pytest
 
 RUN echo "source /opt/ros/humble/setup.bash" >> /root/.bashrc \
- && echo "[ -f /root/robotx_ws/install/setup.bash ] && source /root/robotx_ws/install/setup.bash" >> /root/.bashrc
+ && echo "[ -f /root/robosub_ws/install/setup.bash ] && source /root/robosub_ws/install/setup.bash" >> /root/.bashrc
 
-WORKDIR /root/robotx_ws
+WORKDIR /root/robosub_ws
 CMD ["bash"]

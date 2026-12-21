@@ -59,6 +59,7 @@ class MissionBase(Node):
         p('navigation_abort_policy', '')
         p('depth', 1.5)
         p('gate_forward', 4.0)
+        p('gate_right', 0.0)                    # lateral offset of the gate pass (RoboSub role side)
         p('marker_forward', 13.0)
         p('marker_right', 0.0)
         p('reach_thresh', 0.10)                 # 0.4 exceeded the dive delta and self-completed;
@@ -90,6 +91,7 @@ class MissionBase(Node):
         self.start_z = 0.0
         self.depth = g('depth').value
         self.gate_f = g('gate_forward').value
+        self.gate_r = g('gate_right').value
         self.marker_f = g('marker_forward').value
         self.marker_r = g('marker_right').value
         self.thresh = g('reach_thresh').value
@@ -383,7 +385,7 @@ class MissionBase(Node):
                 self.enter(S.TO_GATE)
 
         elif self.state == S.TO_GATE:
-            self.goto(self.gate_f, 0.0, self.depth, 'through gate')
+            self.goto(self.gate_f, self.gate_r, self.depth, 'through gate')
             if self.reached():
                 self.enter(S.TO_MARKER)
 
@@ -394,7 +396,7 @@ class MissionBase(Node):
             self.do_maneuver()
 
         elif self.state == S.RETURN_GATE:
-            self.goto(self.gate_f, 0.0, self.depth, 'back through gate')
+            self.goto(self.gate_f, self.gate_r, self.depth, 'back through gate')
             if self.reached():
                 self.enter(S.RETURN_HOME)
 

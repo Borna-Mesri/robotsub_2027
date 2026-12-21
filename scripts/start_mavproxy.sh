@@ -29,10 +29,11 @@ else                                    # one broadcast per live interface, so t
   [ -z "$OUTS" ] && echo "WARNING: no network interfaces up - QGC will not connect"
 fi
 
+mkdir -p /root/robosub_ws/logs
 [ -t 1 ] || DAEMON="--daemon"           # no terminal = running as a service
 
 python3 "$(dirname "$0")/mavproxy_mission_gate.py" --master=$CUBE --baudrate=115200 $DAEMON \
   --streamrate=-1 \
-  --state-basedir=/root/robotx_ws/logs \
+  --state-basedir=/root/robosub_ws/logs \
   $OUTS \
   --out=udpin:127.0.0.1:14551

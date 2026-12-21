@@ -31,7 +31,9 @@ RESPAWN = {'respawn': True, 'respawn_delay': 2.0}
 def generate_launch_description():
     config=LaunchConfiguration('params_file')
     return LaunchDescription([
-        DeclareLaunchArgument('params_file',default_value=os.path.join(get_package_share_directory(PKG),'config','graey_params.yaml')),
+        DeclareLaunchArgument('vehicle',default_value=os.environ.get('ROBOSUB_VEHICLE','graey'),
+            description='Vehicle config folder under config/ (graey, later onyx)'),
+        DeclareLaunchArgument('params_file',default_value=[os.path.join(get_package_share_directory(PKG),'config',''),LaunchConfiguration('vehicle'),'/params.yaml']),
         DeclareLaunchArgument('continuous_fusion', default_value='true',
             description='Pressure-gated external odometry; disabled pending commissioning'),
         DeclareLaunchArgument('surface_pressure_hpa', default_value='0.0',
@@ -42,6 +44,8 @@ def generate_launch_description():
             description='Enable supervisor after live Cube fusion and mission checks'),
         DeclareLaunchArgument('waypoint_mission_enabled',default_value='false',
             description='Start the RoboSub waypoint mission (waits for RC start; dry_run stays true unless set)'),
+        DeclareLaunchArgument('robosub_mission_enabled',default_value='false',
+            description='Start the RoboSub competition run (waits for RC start; dry_run stays true unless set)'),
         DeclareLaunchArgument('dry_run',default_value='true',
             description='Mission dry run: print the plan only. Set false ONLY in the water with a person on the kill'),
         Node(package=PKG, executable='telemetry_gateway', name='telemetry_gateway', parameters=[config],output='screen', **RESPAWN),
@@ -67,6 +71,11 @@ def generate_launch_description():
         # stays in dry_run unless dry_run:=false is passed. Waypoints come from params_file.
         Node(package=PKG,executable='waypoint_mission',name='waypoint_mission',
              condition=IfCondition(LaunchConfiguration('waypoint_mission_enabled')),
+             parameters=[config,{'rc_start':True,
+                 'dry_run':ParameterValue(LaunchConfiguration('dry_run'),value_type=bool)}],
+             output='screen',respawn=False),
+        Node(package=PKG,executable='robosub_mission',name='robosub_mission',
+             condition=IfCondition(LaunchConfiguration('robosub_mission_enabled')),
              parameters=[config,{'rc_start':True,
                  'dry_run':ParameterValue(LaunchConfiguration('dry_run'),value_type=bool)}],
              output='screen',respawn=False),

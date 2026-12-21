@@ -13,8 +13,7 @@ setup(
         ('share/' + package_name, ['package.xml']),
         (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
         (os.path.join('share', package_name, 'params'), glob('params/*.parm')),
-        (os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
-    ],
+    ] + [(os.path.join('share', package_name, d), glob(d + '/*.yaml')) for d in glob('config/*')],
     install_requires=['setuptools', 'numpy'],
     zip_safe=True,
     maintainer='Chris',
@@ -32,6 +31,8 @@ setup(
             'sitl_sensor_sim = robotx_graey_2026.api.navigation.sitl_sensor_sim:main',
             'sitl_mission = robotx_graey_2026.api.navigation.sitl_mission:main',
             'waypoint_mission = robotx_graey_2026.api.navigation.waypoint_mission:main',
+            'robosub_mission = robotx_graey_2026.api.navigation.robosub_mission:main',
+            'camera_node = robotx_graey_2026.api.vision.camera_node:main',
         ],
     },
 )

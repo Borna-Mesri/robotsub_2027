@@ -5,24 +5,25 @@
 Autonomy software for **Graey**, Team Inspiration's autonomous underwater vehicle (AUV),
 for the **RoboSub 2027** competition. This repository is a fork of the team's
 `robotx_graey_2026` repo (ROS 2 Humble, MIT license), which was written for the RobotX
-competition. **That repo is the only reference for this project.**
+competition. It and the team's `robosub_2026` repo are the references for this project.
 
 The plan: trash most of it, keep a small proven core (MAVLink link, kill switch, mission base,
 waypoint logic, navigation), and build everything else from scratch for RoboSub.
 
 - RoboSub 2027: Irvine, CA, Aug 10-15, 2027. The official **2027 Team Handbook (rules, tasks,
-  scoring) was not published** when this file was written. Do not invent task rules or
-  point values. Build mission scaffolding generically and mark every task-specific number
-  as `TODO(handbook)`.
+  scoring) was not published** when this file was written. Missions are built from the
+  **RoboSub 2026 Team Handbook** (2026-07-11) until it is. Do not invent task rules or point
+  values, and mark every task-specific number as `TODO(handbook)`.
 - Keep the MIT license and credit the original authors in the README.
 
 ## Sources
-- The only reference is this repo: the RobotX code, its docs in `docs/`, and `GRAEY_CONTEXT.md`.
+- This repo: the RobotX code, its docs in `docs/`, and `GRAEY_CONTEXT.md`.
   Those docs are historical evidence, not proof of current hardware state.
-- Do not use code, models, or configs from any other team repository. If a sibling folder such as
-  `../robosub_2027` exists on this machine, ignore it.
-- That means there is **no existing RoboSub vision code, trained model, or mission logic** to start
-  from. Everything RoboSub-specific is new. New modules are written fresh against the kept core's
+- The team's https://github.com/InspirationRobotics/robosub_2026 (ROS 1) may be used as a
+  reference for RoboSub task logic and hardware (cameras, Maestro actuators, hydrophones).
+  Don't copy-paste it: port ideas onto the kept ROS 2 core. Ignore other team repositories.
+- robosub_2026 vision and models are ROS 1 and built for 2026 props: use them as reference only.
+  Everything RoboSub-specific in this repo is new. New modules are written fresh against the kept core's
   interfaces; don't copy-adapt RobotX vision or mission code.
 
 ## Hardware (from the upstream README; VERIFY by inspecting Graey, see "Graey access")
@@ -41,7 +42,7 @@ may be live while you work, so:
 - Inspecting (logs, status, files, `systemctl status`, `docker ps`) is fine.
 - Never request, store, or echo passwords, tokens, or keys. Don't `cat` files that look like secrets.
 - The live checkout `~/robotx_ws/src/robotx_graey_2026` is what `graey-ros` runs. Leave it alone.
-  RoboSub work lives in `~/robosub_ws/src/robotx_graey_2026` (branch `robosub-prune`).
+  RoboSub work lives in `~/robosub_ws/src/graey_onyx_2027` (branch `main`).
 - To build or test without touching the live install: `docker cp` the working copy into the
   `graey` container under `/tmp/robosub_ws/src` and `colcon build --base-paths src` there. Run
   any test node with `ROS_DOMAIN_ID` set to something other than the live stack's, and point
@@ -103,9 +104,9 @@ out. List it in the table with what depends on it, and I'll decide whether to un
   physically present.
 
 ## Git rules
-- Remote layout: there is no fork yet. In the sub's working copy, `upstream` is the team repo with
-  pushes disabled, and `live-checkout` is the vehicle's live checkout (pushes disabled). When a fork
-  exists, add it as `origin`. Never open pull requests or push to the team's upstream
+- Remote layout: `origin` is **my fork**, https://github.com/Borna-Mesri/robotsub_Graey-Onyx_2027.
+  `upstream` is the team repo with pushes disabled, and `live-checkout` is the vehicle's live
+  checkout (pushes disabled). Never push to the team's upstream repo. Never open pull requests or push to the team's upstream
   repo. When creating pull requests, make sure the base repository is my fork.
 - Do not commit, push, or create branches unless I ask. When I do, stage **explicit paths** only.
   Never `git add -A` or `git commit -a` (I'm on macOS, which is case-insensitive; this has caused

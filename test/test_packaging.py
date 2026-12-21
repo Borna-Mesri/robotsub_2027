@@ -17,7 +17,7 @@ class PackagingTests(unittest.TestCase):
             with patch('setuptools.setup') as setup:
                 runpy.run_path('setup.py', run_name='__test__')
             installed = {Path(p).as_posix() for _, paths in setup.call_args.kwargs['data_files'] for p in paths}
-            for asset in ('launch/core.launch.py', 'launch/sitl.launch.py', 'config/graey_params.yaml'):
+            for asset in ('launch/core.launch.py', 'launch/sitl.launch.py', 'config/graey/params.yaml'):
                 self.assertIn(asset, installed)
         finally:
             os.chdir(previous)

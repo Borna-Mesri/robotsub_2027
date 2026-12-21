@@ -32,8 +32,10 @@ REBUILD THIS after any JetPack/kernel update.
     sudo apt-get remove -y brltty
 
 ## 6. Build image + container
-    docker build -t graey:dev ~/robotx_ws/src/robotx_graey_2026/docker
-    ~/robotx_ws/src/robotx_graey_2026/scripts/run_container.sh
+    cd ~/robosub_ws/src/graey_onyx_2027
+    scripts/build_image.sh graey        # base image pinned in config/graey/base_image
+    scripts/run_container.sh graey      # container robosub_graey, mounts ~/robosub_ws
+Onyx (older JetPack) gets its own config/onyx/ folder with its own base_image and params.yaml.
 
 ## Device paths - ALWAYS use by-id, ttyUSB* numbering is NOT stable across reboots
     Cube Orange : /dev/serial/by-id/usb-Hex_ProfiCNC_CubeOrange_24002A000B51303231383439-if00
