@@ -1,5 +1,5 @@
 [Unit]
-Description=Graey core ROS 2 stack - status LEDs and navigation
+Description=Graey core ROS 2 stack - kill switch, telemetry, DVL/VN-100 navigation (robosub_graey container)
 After=graey-mavproxy.service
 Requires=graey-mavproxy.service
 
@@ -7,10 +7,11 @@ Requires=graey-mavproxy.service
 Type=simple
 Restart=always
 RestartSec=5
-ExecStart=/usr/bin/docker exec graey bash -c "source /opt/ros/humble/setup.bash && source /root/robotx_ws/install/setup.bash && ros2 launch robotx_graey_2026 core.launch.py"
-ExecStop=-/usr/bin/docker exec graey pkill -f robotx_graey_2026
-StandardOutput=append:/home/graey/robotx_ws/logs/graey-ros.log
-StandardError=append:/home/graey/robotx_ws/logs/graey-ros.log
+# GRAEY_FIRMWARE_PROFILE=4.7 matches the Cube's ArduSub 4.7 firmware (odometry_profile.py).
+ExecStart=/usr/bin/docker exec -e GRAEY_FIRMWARE_PROFILE=4.7 -e OPENBLAS_NUM_THREADS=1 robosub_graey bash -c "umask 0002; source /opt/ros/humble/setup.bash && source /root/robosub_ws/install/setup.bash && ros2 launch robotx_graey_2026 core.launch.py continuous_fusion:=true surface_pressure_hpa:=0.0"
+ExecStop=-/usr/bin/docker exec robosub_graey pkill -INT -f "^/usr/bin/python3 /opt/ros/humble/bin/ros2 launch robotx_graey_2026 core.launch.py"
+StandardOutput=append:/home/graey/robosub_ws/logs/graey-ros.log
+StandardError=append:/home/graey/robosub_ws/logs/graey-ros.log
 
 [Install]
 WantedBy=multi-user.target

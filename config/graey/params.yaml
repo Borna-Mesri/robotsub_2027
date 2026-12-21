@@ -21,7 +21,9 @@ kill_switch:
     kill_channel: 10
     arm_channel: 11
     heartbeat_channel: 12
-    mode_channel: 7
+    # SC mode selection is owned by Cube FLTMODE_CH=7 (operator request 2026-11-13).
+    # Channel 0 disables the duplicate Jetson mode selector; kill/arm inputs stay unchanged.
+    mode_channel: 0
     high: 1700
     relay_servo: 9
     relay_kill_pwm: 1900

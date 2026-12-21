@@ -1,4 +1,4 @@
-/home/graey/robotx_ws/logs/graey-ros.log {
+/home/graey/robosub_ws/logs/graey-ros.log {
     size 5M
     rotate 3
     compress
@@ -7,7 +7,7 @@
     copytruncate
 }
 
-/home/graey/robotx_ws/logs/mav.tlog /home/graey/robotx_ws/logs/mav.tlog.raw {
+/home/graey/robosub_ws/logs/mav.tlog /home/graey/robosub_ws/logs/mav.tlog.raw {
     size 20M
     rotate 2
     compress
