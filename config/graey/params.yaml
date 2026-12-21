@@ -32,12 +32,15 @@ kill_switch:
     tether_interface: "enP8p1s0"
     tether_ping_interval_s: 1.0
     tether_timeout_s: 3.0
-nav_ekf_bridge:
+nav_ekf_bridge:            # dvl_bridge: DVL + VN-100 + depth -> Cube ODOMETRY (no GPS)
   ros__parameters:
-    water_density: 1000.0
-    pressure_message: "SCALED_PRESSURE3"
-    fixed_local_navigation: true
-    heading_reference_validated: false
+    water_density: 1000.0   # 1000 fresh water (pools), 1025 sea water
+    pressure_message: "SCALED_PRESSURE3"   # the external Bar30 on the Cube
+    surface_pressure_hpa: 0.0              # 0.0 = zero from the first disarmed readings at startup
+    yaw_offset_deg: 0.0     # VN-100 heading correction, set during DVL commissioning
+    dvl_coast_s: 2.0        # keep sending this long on the last DVL velocity, then stop
+    origin_lat: 0.0         # EKF origin sent only if the Cube has none; set to the pool
+    origin_lon: 0.0         #   (affects compass declination only)
 waypoint_mission:
   ros__parameters:
     # RoboSub waypoint mission (no GPS). Each leg is forward, right, depth in metres,

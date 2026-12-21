@@ -61,8 +61,8 @@ may be live while you work, so:
 ## What to KEEP (the core, and nothing more)
 - `api/pixhawk/mavlink.py` (the `Link` class) and the telemetry gateway
 - `api/pixhawk/kill_switch.py` (**safety-critical: keep it, do not simplify it**)
-- `api/navigation/mission_base.py`, `waypoint_mission.py`, `waypoint_logic.py`, `frames.py`
-- The navigation stack: `dvl_node`, `vn100_node`, `fused_nav_bridge`, estimators, supervisor
+- `api/navigation/mission_base.py`, `waypoint_mission.py`, `robosub_mission.py`, `frames.py`
+- The navigation stack: `dvl_node`, `vn100_node`, `dvl_bridge` (replaced the GPS bridge 2026-12-21)
 - Anything those import, directly or transitively (for example `steady_node`, `node_util`,
   `gui/navigation_view`), plus the tests for kept modules, and the launch files, params, udev
   rules, systemd units, and Dockerfile needed to run them.
@@ -78,9 +78,7 @@ Anything not in the keep list and not required by it is deleted. That includes:
   quality code, unless a kept module imports them. RoboSub is in a pool with no GPS.
 - Most of `docs/` (dated RobotX validation notes) and RobotX-only tooling in `tools/`.
 
-**Entangled code:** `fused_nav_bridge` is described upstream as using pressure-gated GPS
-corrections, so the import graph may pull some GPS code into the keep set. If so, don't rip it
-out. List it in the table with what depends on it, and I'll decide whether to untangle it.
+**GPS:** done. On 2026-12-21 the GPS bridge and its estimators were replaced by `dvl_bridge`.
 
 ## How to prune safely (important)
 1. **Do not delete first.** Build the import graph of the files to KEEP and compute their

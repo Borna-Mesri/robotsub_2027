@@ -49,11 +49,11 @@ PARAM_FILE="$RUN_DIR/continuous.parm"
 # SIM_FLOAT_EXCEPT 0: the aarch64 ArduSub 4.5.7 SITL (graey-sitl docker on a Mac) aborts on a float trap at start (Nov 11).
   python3 - "$PARAM_FILE" <<'PY'
 import sys
-from graey_onyx.api.navigation.odometry_profile import PROFILE, SHALLOW_LIMITS
+from graey_onyx.api.navigation.dvl_bridge import CUBE_PROFILE
 from graey_onyx.api.pixhawk.identity import FCU_SYSTEM
-p=dict(PROFILE, SYSID_THISMAV=FCU_SYSTEM, SIM_FLOAT_EXCEPT=0, EK2_ENABLE=0, SCR_ENABLE=0, SIM_GPS_DISABLE=0, LOG_DISARMED=1,
+p=dict(CUBE_PROFILE, SYSID_THISMAV=FCU_SYSTEM, SIM_FLOAT_EXCEPT=0, EK2_ENABLE=0, SCR_ENABLE=0, SIM_GPS_DISABLE=0, LOG_DISARMED=1,
        SIM_BARO_RND=0, SIM_BARO_DRIFT=0,
-       **SHALLOW_LIMITS)
+       WPNAV_SPEED_DN=10.,WPNAV_SPEED_UP=15.,WPNAV_ACCEL_Z=50.)  # shallow-pool limits, ArduSub 4.5 names
 open(sys.argv[1],'w').write('\n'.join(f'{k} {v}' for k,v in p.items()))
 PY
 # Preserve prior evidence, but never mistake yesterday's result for this run.
@@ -119,9 +119,9 @@ python3 - "$ROOT" <<'PY'
 from pathlib import Path
 import inspect,sys,shutil
 from ament_index_python.packages import get_package_share_directory
-from graey_onyx.api.navigation import waypoint_mission,fused_nav_bridge
+from graey_onyx.api.navigation import waypoint_mission,dvl_bridge
 root=Path(sys.argv[1]).resolve()
-for module in (waypoint_mission,fused_nav_bridge):
+for module in (waypoint_mission,dvl_bridge):
     assert Path(inspect.getsourcefile(module)).resolve().is_relative_to(root/'graey_onyx')
 share=Path(get_package_share_directory('graey_onyx'))/'tools'
 for source in (root/'tools').glob('*.html'):
@@ -133,11 +133,7 @@ PY
 ros2 launch "$ROOT/launch/sitl.launch.py" \
   interactive_waypoint:="${WAYPOINT_INTERACTIVE:-false}" \
   control_fixture:="${SITL_CONTROL_FIXTURE:-false}" \
-  continuous_fusion:="true" \
-  auto_north_alignment:="${AUTO_NORTH_ALIGNMENT:-false}" \
   relative_yaw_offset_deg:="${RELATIVE_YAW_OFFSET_DEG:-0.0}" \
-  surface_pressure_hpa:="${SURFACE_PRESSURE_HPA:-1013.25}" \
-  supervisor_mavlink:="${SUPERVISOR_MAVLINK:-udpout:127.0.0.1:14557}" \
   result_file:="$LOG_DIR/scenario-result.json" \
   home_lat:="${HOME_LAT:-32.9236125}" home_lon:="${HOME_LON:--117.0385235}" \
   waypoint_north_m:="${WAYPOINT_NORTH_M:-1.5}" waypoint_east_m:="${WAYPOINT_EAST_M:-1.0}" \

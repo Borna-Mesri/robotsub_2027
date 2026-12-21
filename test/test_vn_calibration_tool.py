@@ -51,15 +51,3 @@ class CalibrationToolTests(unittest.TestCase):
                     (0,-90,0),(0,0,90),(0,0,-90))]
         self.assertEqual(set(faces), set(range(6)))
 
-    def test_watcher_does_not_call_unaligned_or_uncommissioned_ready(self):
-        tool = load_tool('prepare_navigation')
-        state = dict(north_alignment=dict(aligned=False,reason='Need movement'))
-        nav = dict(streams=dict(supervisor=dict(fresh=True,age=0.,data=state)))
-        self.assertFalse(tool.assess(nav)[0])
-        state['north_alignment']['aligned'] = True
-        nav['cube_estimate'] = dict(valid=True)
-        nav['streams']['attitude'] = dict(fresh=True)
-        state.update(surfaced=True, state='GPS aiding admitted')
-        self.assertFalse(tool.assess(nav)[0])
-        state.update(configuration_verified=True, mode='Active',dive_heading_check=dict(allowed=True))
-        self.assertTrue(tool.assess(nav)[0])

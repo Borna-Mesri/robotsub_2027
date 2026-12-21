@@ -16,7 +16,6 @@ in the water.
 import math
 import time
 import json
-import uuid
 from enum import Enum
 
 import os
@@ -55,7 +54,7 @@ class MissionBase(Node):
         p = self.declare_parameter
         p('mavlink', 'udpout:127.0.0.1:14553')
         p('dry_run', True)
-        p('navigation_supervised', False)
+        p('navigation_supervised', False)       # true = hold/abort unless dvl_bridge reports navigation_ready
         p('navigation_abort_policy', '')
         p('depth', 1.5)
         p('gate_forward', 4.0)
@@ -84,8 +83,6 @@ class MissionBase(Node):
             raise ValueError('Validate and explicitly select navigation_abort_policy:=pilot_takeover before live supervised missions')
         self.nav_status = None
         self.nav_status_time = -math.inf
-        self.nav_run = str(uuid.uuid4())
-        self.nav_sequence = 0
         self.nav_interrupted = False
         self.nav_abort_last = -math.inf
         self.start_z = 0.0
@@ -128,7 +125,6 @@ class MissionBase(Node):
         self.step = 0                           # waypoint index within MANEUVER
 
         self.auto_pub = self.create_publisher(Bool, '/graey/autonomy_active', 10)
-        self.nav_intent_pub = self.create_publisher(String, '/graey/navigation/intent', 10)
         self.create_subscription(String, '/graey/navigation/status', self.on_navigation_status, 10)
         self.create_timer(0.1, self.pump_mavlink)
         self.create_timer(0.25, self.tick)
@@ -282,17 +278,11 @@ class MissionBase(Node):
             pass
 
     def navigation_gate(self):
-        phase = 'DIVE' if self.state in (S.WAIT_NAV, S.ARM, S.DIVE) else (
-            'SURFACE' if self.state == S.SURFACE else 'UNDERWATER')
-        self.nav_sequence += 1
-        self.nav_intent_pub.publish(String(data=json.dumps(dict(
-            run_id=self.nav_run, phase=phase, sequence=self.nav_sequence))))
         if not self.nav_supervised:
             return True
         s = self.nav_status or {}
         ready = (time.monotonic()-self.nav_status_time < 1 and
-                 s.get('run_id') == self.nav_run and s.get('navigation_ready') is True and
-                 s.get('reference_current') is True)
+                 s.get('navigation_ready') is True)
         if self.state == S.WAIT_NAV:
             return ready
         if not ready:
@@ -362,8 +352,6 @@ class MissionBase(Node):
             if self.dry or (self.cur is not None and self.cur_yaw is not None):
                 if self.cur:
                     self.start_x, self.start_y = self.cur[0], self.cur[1]
-                if self.nav_supervised:
-                    self.start_x, self.start_y, self.start_z = self.nav_status['reference']['cube_ned']
                 self.start_yaw = self.cur_yaw if self.cur_yaw is not None else 0.0
                 self.get_logger().info(
                     f'nav ready, start=({self.start_x:.2f},{self.start_y:.2f}) '

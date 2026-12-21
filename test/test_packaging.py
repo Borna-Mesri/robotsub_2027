@@ -24,7 +24,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_core_mavlink_components_are_unique(self):
         ids = []
-        for path in ('pixhawk/kill_switch.py', 'navigation/fused_nav_bridge.py',
+        for path in ('pixhawk/kill_switch.py', 'navigation/dvl_bridge.py',
                      'navigation/sitl_sensor_sim.py'):
             tree = ast.parse((ROOT/'graey_onyx/api'/path).read_text())
             calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)

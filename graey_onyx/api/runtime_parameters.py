@@ -22,17 +22,6 @@ def dvl_scale(node,parameters,now):
     node.scale=value
 
 
-def water_density(node,parameters,now):
-    changes=values(parameters)
-    if 'water_density' not in changes:return
-    value=positive(changes['water_density'],'water_density')
-    c=node.control_state
-    if (node.output_permitted or not (node.control_received is not None and 0<=now-node.control_received<1
-            and c.get('vehicle_fresh') is True and c.get('armed') is False and not c.get('mission_claimed'))):
-        raise ValueError('Pause odometry with fresh disarmed telemetry before changing water density; Prepare is required afterward')
-    node.settings['water_density']=value
-    node.est.pressure_depth(now,math.nan)
-
 
 def tether_timing(node,parameters):
     changes=values(parameters)

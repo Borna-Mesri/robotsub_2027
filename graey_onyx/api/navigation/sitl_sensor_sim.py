@@ -3,7 +3,7 @@
 This is test-only glue. It is not launched by core.launch.py and must never be
 pointed at the real vehicle. The feedback is intentionally deterministic: SITL
 attitude/local velocity stand in for sensor truth so the production
-nav_ekf_bridge and navigation_supervisor can be exercised end to end.
+the DVL bridge (nav_ekf_bridge) can be exercised end to end.
 """
 import json
 import math
@@ -18,7 +18,7 @@ from std_msgs.msg import Bool, Float32, String
 from graey_onyx.api.node_util import run
 from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
 from graey_onyx.api.pixhawk.mavlink import Link, mavutil
-from .bridge_estimator import yaw_rotate
+from .dvl_bridge import yaw_rotate
 
 
 def qrotate(q, v):

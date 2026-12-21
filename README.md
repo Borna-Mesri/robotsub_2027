@@ -18,14 +18,17 @@ being built new. Project rules and the phased plan are in [CLAUDE.md](CLAUDE.md)
 |---|---|
 | MAVLink | `api/pixhawk/mavlink.py` (`Link`), `telemetry_gateway`, `gateway_core`, `ros_link`, `identity` |
 | Safety | `api/pixhawk/kill_switch.py` (RC kill / arm / mode; commands the hardware kill relay) |
-| Navigation | `dvl_node` (DVL A50), `vn100_node` (VN-100), `fused_nav_bridge` → Cube EKF, estimators, `navigation_supervisor` |
+| Navigation | `dvl_node` (DVL A50), `vn100_node` (VN-100), `dvl_bridge` (DVL + VN-100 + depth → Cube EKF as ODOMETRY, no GPS) |
 | Missions | `mission_base` (state machine, RC start/abort, pilot takeover), `robosub_mission` + `robosub_plan` (2026 handbook run), `waypoint_mission` + `waypoint_plan` (pool test) |
 | Simulation | `sitl_sensor_sim`, `sitl_mission`, `launch/sitl.launch.py`, `sitl/`, `sim/` |
 
-**Still GPS-entangled (untangle later):** `bridge_estimator`, `relative_estimator` and
-`fused_nav_bridge` import `gps_admission`, `gps_quality`, `land_north`, `track_north`,
-`north_alignment` and `geographic_frame`. `waypoint_logic` (the RobotX GPS waypoint run)
-and `mission_reference` are kept with their tests but are not used by the RoboSub mission.
+**Navigation (`dvl_bridge`):** dead-reckons position from DVL velocity rotated by the VN-100
+attitude, takes depth from the Cube's Bar30 (zeroed from the first disarmed readings, so start
+the stack at the surface), and sends one MAVLink ODOMETRY at 20 Hz. It sends nothing until
+launched with `odometry_enabled:=true` (after DVL commissioning). If the DVL drops out it coasts
+for `dvl_coast_s` (2 s), then stops so the Cube's EKF fails over. Status: `/graey/navigation/status`.
+The Cube EKF3 settings it expects are `CUBE_PROFILE` in `dvl_bridge.py`. It replaced the
+RobotX GPS/north-alignment bridge and its estimators (about 2,000 lines).
 
 Removed from RobotX: competition comms, radio, GUI and laptop GCS, LEDs and LED
 firmware, sonar, all vision and YOLO models, RobotX/prequal missions and routes,
