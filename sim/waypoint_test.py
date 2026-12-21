@@ -15,7 +15,7 @@ import argparse
 import math
 import time
 
-from robotx_graey_2026.api.pixhawk.mavlink import MODE_GUIDED, Link, mavutil
+from graey_onyx.api.pixhawk.mavlink import MODE_GUIDED, Link, mavutil
 
 RESEND_S = 20.0         # every send restarts ArduSub's position controller, including
                         # the integrator that holds a buoyant sub down; at 3 s (as in

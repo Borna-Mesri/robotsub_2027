@@ -2,8 +2,8 @@
 import json
 import time
 from std_msgs.msg import String
-from robotx_graey_2026.api.steady_node import SteadyNode as Node
-from robotx_graey_2026.api.node_util import run
+from graey_onyx.api.steady_node import SteadyNode as Node
+from graey_onyx.api.node_util import run
 
 
 class NavigationSupervisor(Node):

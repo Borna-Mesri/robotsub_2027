@@ -10,9 +10,9 @@ import math
 from pathlib import Path
 import time
 
-from robotx_graey_2026.api.process_ownership import ProcessOwnership
-from robotx_graey_2026.api.navigation.vn_protocol import transact, relative_heading
-from robotx_graey_2026.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
+from graey_onyx.api.process_ownership import ProcessOwnership
+from graey_onyx.api.navigation.vn_protocol import transact, relative_heading
+from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
 
 
 def gravity_face(ypr):
@@ -28,7 +28,7 @@ def main():
     parser.add_argument('--seconds', type=int, default=120)
     parser.add_argument('--calibrate', action='store_true', help='Reset and collect onboard magnetic calibration')
     parser.add_argument('--killed-disarmed', action='store_true', help='Operator confirms hardware kill remains engaged')
-    parser.add_argument('--output', default=str(Path.home()/'robotx_ws/logs'/f'vn-calibration-{time.time_ns()}.jsonl'))
+    parser.add_argument('--output', default=str(Path.home()/'robosub_ws/logs'/f'vn-calibration-{time.time_ns()}.jsonl'))
     args = parser.parse_args()
     if args.calibrate and (not args.killed_disarmed or not 90 <= args.seconds <= 300):
         parser.error('Calibration needs --killed-disarmed and 90..300 seconds')

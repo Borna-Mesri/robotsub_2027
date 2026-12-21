@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from test.test_guided_geographic import simulate
-from robotx_graey_2026.api.navigation.geographic_frame import rotation
+from graey_onyx.api.navigation.geographic_frame import rotation
 import math
 results=[]
 for speed in (.05,.10,.20):

@@ -14,8 +14,8 @@ def main():
     import rclpy
     from rclpy.parameter import Parameter
     from std_msgs.msg import String
-    from robotx_graey_2026.api.navigation import dvl_node,fused_nav_bridge
-    from robotx_graey_2026.api.pixhawk import kill_switch
+    from graey_onyx.api.navigation import dvl_node,fused_nav_bridge
+    from graey_onyx.api.pixhawk import kill_switch
     rclpy.init();nodes=[];checks=[]
     try:
         with patch.object(dvl_node.DVLNode,'spin_once',lambda self:None):

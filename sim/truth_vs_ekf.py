@@ -8,7 +8,7 @@ import math
 import sys
 import time
 
-from robotx_graey_2026.api.pixhawk.mavlink import Link, mavutil
+from graey_onyx.api.pixhawk.mavlink import Link, mavutil
 
 link = Link("udpout:127.0.0.1:14558", 188)
 for mid in (108, 32, 30):           # SIM_STATE, LOCAL_POSITION_NED, ATTITUDE

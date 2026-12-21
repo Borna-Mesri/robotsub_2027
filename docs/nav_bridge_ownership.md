@@ -8,7 +8,7 @@ Pacific on October 7, 2026**, in commit **76800c0**:
 > Guard navigation ownership and audit GRAEY runtime pipelines
 
 All work was performed on **tether_toggle_beichen** in the
-InspirationRobotics/robotx_graey_2026 repository.
+InspirationRobotics/graey_onyx repository.
 
 **79 Linux software tests passed. Full ArduSub SITL mission validation did not
 pass.** The final simulation blocked the dive after source-change confirmation

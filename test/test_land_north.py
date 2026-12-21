@@ -1,6 +1,6 @@
 import math
 import unittest
-from robotx_graey_2026.api.navigation.land_north import LandNorth
+from graey_onyx.api.navigation.land_north import LandNorth
 
 
 class LandNorthTests(unittest.TestCase):

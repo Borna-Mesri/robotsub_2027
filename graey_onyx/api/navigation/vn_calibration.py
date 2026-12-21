@@ -16,7 +16,7 @@ def gravity_face(ypr):
 class VNCalibration:
     def __init__(self, seconds=120., folder=None, clock=time.monotonic):
         self.clock, self.seconds = clock, seconds
-        self.folder = Path(folder or Path.home()/'robotx_ws/logs')
+        self.folder = Path(folder or Path.home()/'robosub_ws/logs')
         self.phase, self.reason = 'idle', 'Keep VN mounted. Calibration requires rotation through all six faces.'
         self.faces, self.started, self.sample_at = [0]*6, None, None
         self.path = None

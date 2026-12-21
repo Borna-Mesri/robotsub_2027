@@ -12,9 +12,9 @@ import unittest
 import uuid
 from enum import Enum
 from unittest.mock import Mock
-from robotx_graey_2026.api.navigation.gps_quality import GPSQuality
-from robotx_graey_2026.api.navigation.bridge_identity import BridgeIdentity
-ROOT = Path(__file__).parents[1] / 'robotx_graey_2026/api/navigation'
+from graey_onyx.api.navigation.gps_quality import GPSQuality
+from graey_onyx.api.navigation.bridge_identity import BridgeIdentity
+ROOT = Path(__file__).parents[1] / 'graey_onyx/api/navigation'
 
 def load_callbacks(filename, classname):
     tree = ast.parse((ROOT / filename).read_text(encoding='utf-8'))

@@ -17,10 +17,10 @@ SAFETY: dry_run defaults to True (inherited from mission_base). In dry run the n
 prints the plan and its state transitions and never arms, changes mode or sends
 setpoints. Set dry_run:=false only in the water, with a person at the kill switch.
 """
-from robotx_graey_2026.api.navigation.mission_base import MissionBase, S
-from robotx_graey_2026.api.navigation.waypoint_plan import (
+from graey_onyx.api.navigation.mission_base import MissionBase, S
+from graey_onyx.api.navigation.waypoint_plan import (
     DEFAULT_MAX_DEPTH_M, DEFAULT_MAX_RANGE_M, DEFAULT_MIN_DEPTH_M, describe, parse_waypoints)
-from robotx_graey_2026.api.node_util import run
+from graey_onyx.api.node_util import run
 
 
 class WaypointMission(MissionBase):

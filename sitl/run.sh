@@ -49,8 +49,8 @@ PARAM_FILE="$RUN_DIR/continuous.parm"
 # SIM_FLOAT_EXCEPT 0: the aarch64 ArduSub 4.5.7 SITL (graey-sitl docker on a Mac) aborts on a float trap at start (Nov 11).
   python3 - "$PARAM_FILE" <<'PY'
 import sys
-from robotx_graey_2026.api.navigation.odometry_profile import PROFILE, SHALLOW_LIMITS
-from robotx_graey_2026.api.pixhawk.identity import FCU_SYSTEM
+from graey_onyx.api.navigation.odometry_profile import PROFILE, SHALLOW_LIMITS
+from graey_onyx.api.pixhawk.identity import FCU_SYSTEM
 p=dict(PROFILE, SYSID_THISMAV=FCU_SYSTEM, SIM_FLOAT_EXCEPT=0, EK2_ENABLE=0, SCR_ENABLE=0, SIM_GPS_DISABLE=0, LOG_DISARMED=1,
        SIM_BARO_RND=0, SIM_BARO_DRIFT=0,
        **SHALLOW_LIMITS)
@@ -109,7 +109,7 @@ echo $! > "$RUN_DIR/mavproxy.pid"
 sleep 2
 
 cd "$ROOT"
-colcon build --symlink-install --packages-select robotx_graey_2026
+colcon build --symlink-install --packages-select graey_onyx
 source install/setup.bash
 # Windows-mounted colcon build trees can retain old copied modules even with
 # --symlink-install. Test the exact working source, not that stale build cache.
@@ -119,11 +119,11 @@ python3 - "$ROOT" <<'PY'
 from pathlib import Path
 import inspect,sys,shutil
 from ament_index_python.packages import get_package_share_directory
-from robotx_graey_2026.api.navigation import waypoint_mission,fused_nav_bridge
+from graey_onyx.api.navigation import waypoint_mission,fused_nav_bridge
 root=Path(sys.argv[1]).resolve()
 for module in (waypoint_mission,fused_nav_bridge):
-    assert Path(inspect.getsourcefile(module)).resolve().is_relative_to(root/'robotx_graey_2026')
-share=Path(get_package_share_directory('robotx_graey_2026'))/'tools'
+    assert Path(inspect.getsourcefile(module)).resolve().is_relative_to(root/'graey_onyx')
+share=Path(get_package_share_directory('graey_onyx'))/'tools'
 for source in (root/'tools').glob('*.html'):
     target=share/source.name
     if source.resolve()!=target.resolve() and (not target.exists() or source.read_bytes()!=target.read_bytes()):

@@ -5,7 +5,7 @@ running first. On Graey both are systemd services (graey-mavproxy, graey-ros),
 so this normally starts itself on boot; run it by hand only after
     sudo systemctl stop graey-ros
 
-    ros2 launch robotx_graey_2026 core.launch.py
+    ros2 launch graey_onyx core.launch.py
 
 Sensor/control nodes respawn; the stateful navigation bridge deliberately does
 not. Its position starts at zero, so recovery requires frame revalidation.
@@ -23,7 +23,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 from ament_index_python.packages import get_package_share_directory
 import os
 
-PKG = 'robotx_graey_2026'
+PKG = 'graey_onyx'
 
 RESPAWN = {'respawn': True, 'respawn_delay': 2.0}
 

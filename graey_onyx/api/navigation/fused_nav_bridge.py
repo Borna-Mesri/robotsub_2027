@@ -4,7 +4,7 @@ Does not send GPS_INPUT, source-selection, origin-reset or vehicle-control comma
 Readbacks gate odometry transmission; startup defaults cannot affect Cube fusion.
 """
 from .prediction_policy import new_dvl_measurement
-from robotx_graey_2026.api.runtime_parameters import result,water_density
+from graey_onyx.api.runtime_parameters import result,water_density
 from .prepare_recovery import recover_ingress
 import json
 import math
@@ -18,10 +18,10 @@ from std_msgs.msg import String, Float32
 from sensor_msgs.msg import Imu
 from rcl_interfaces.msg import ParameterDescriptor
 from rcl_interfaces.srv import SetParametersAtomically
-from robotx_graey_2026.api.steady_node import SteadyNode
-from robotx_graey_2026.api.node_util import run
-from robotx_graey_2026.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
-from robotx_graey_2026.api.pixhawk.mavlink import Link
+from graey_onyx.api.steady_node import SteadyNode
+from graey_onyx.api.node_util import run
+from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
+from graey_onyx.api.pixhawk.mavlink import Link
 from .bridge_estimator import BridgeEstimator, yaw
 from .odometry_profile import PROFILE
 from .maintenance_safety import require_maintenance, navigation_start_reason, calibration_reason

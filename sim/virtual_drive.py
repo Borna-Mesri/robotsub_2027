@@ -21,10 +21,10 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import sonar_physics as P                                                   # noqa: E402
 from sim_sonar import N_BINS, PIPE_R, build_world, pipeline_world, pool_world  # noqa: E402
-from robotx_graey_2026.api.sonar import settings as S                      # noqa: E402
-from robotx_graey_2026.api.sonar.crumbs import CrumbMap                    # noqa: E402
-from robotx_graey_2026.api.sonar.outlines import find                      # noqa: E402
-from robotx_graey_2026.api.sonar.pose import Pose                          # noqa: E402
+from graey_onyx.api.sonar import settings as S                      # noqa: E402
+from graey_onyx.api.sonar.crumbs import CrumbMap                    # noqa: E402
+from graey_onyx.api.sonar.outlines import find                      # noqa: E402
+from graey_onyx.api.sonar.pose import Pose                          # noqa: E402
 
 POOL = dict(length=10.0, width=5.0, depth=1.8)       # placeholder until Ruth's numbers
 
@@ -106,7 +106,7 @@ def draw(cm, track, truth_lines, out, title, view):
         cv2.circle(img, px(x, y), 3, col if not seen else tuple(v // 3 for v in col), -1)
     gs = find(c["x"], c["y"], c["up"])
     if len(c["x"]):
-        from robotx_graey_2026.api.sonar.outlines import dist_to_polyline
+        from graey_onyx.api.sonar.outlines import dist_to_polyline
         pts = np.column_stack([c["y"], c["x"]])                       # (n, e)
         line = np.array([truth_lines[0][0]] + [b for _, b in truth_lines])
         off = dist_to_polyline(pts, line)

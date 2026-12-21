@@ -21,7 +21,7 @@ cd "$(dirname "$0")/.."
 : "${HOME_LON:?}"
 docker rm -f graey-sitl >/dev/null 2>&1 || true
 docker run -d --name graey-sitl \
-    -v "$(pwd)":/root/robotx_ws/src/robotx_graey_2026 \
+    -v "$(pwd)":/root/robosub_ws/src/graey_onyx \
     -p 8090:8090 -p 8081:8081 -p 8095:8095 -p 14553:14553/udp \
     -e HOME_LAT="$HOME_LAT" -e HOME_LON="$HOME_LON" -e HOME_HDG="${HOME_HDG:-0}" \
     -e WATER_DEPTH="${WATER_DEPTH:-2}" -e DVL_NOISE="${DVL_NOISE:-0}" \

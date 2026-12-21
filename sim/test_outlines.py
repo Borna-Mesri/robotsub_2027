@@ -4,7 +4,7 @@
 """
 import time
 import numpy as np
-from robotx_graey_2026.api.sonar import outlines as O
+from graey_onyx.api.sonar import outlines as O
 
 rng = np.random.default_rng(0)
 def along(pts, step=0.15, sd=0.12):

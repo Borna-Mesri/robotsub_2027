@@ -1,5 +1,5 @@
 import unittest
-from robotx_graey_2026.api.navigation.gps_quality import GPSQuality
+from graey_onyx.api.navigation.gps_quality import GPSQuality
 
 
 class GPSQualityTests(unittest.TestCase):

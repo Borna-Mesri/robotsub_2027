@@ -44,7 +44,7 @@ default the launcher uses the existing local ArduSub 4.5.7 artifact at
 From the repository directory in WSL:
 
 ```bash
-cd robotx_graey_2026
+cd graey_onyx
 ./sitl/run.sh
 ```
 

@@ -7,7 +7,7 @@
 #   pose_relay + sonar_map on a simulated Ping360    (sim/sim_sonar.py, a simulated pipeline)
 # Logs go to /tmp/sim/*.log inside the container.
 set -e
-REPO=/root/robotx_ws/src/robotx_graey_2026
+REPO=/root/robosub_ws/src/graey_onyx
 LOGS=/tmp/sim; mkdir -p $LOGS
 source /opt/ros/humble/setup.bash
 export PYTHONPATH=$REPO:$PYTHONPATH        # keep ROS's own paths
@@ -38,9 +38,9 @@ sleep 3
 
 node() { python3 -c "from $1 import main; main()" > $LOGS/$2.log 2>&1 & }
 python3 $REPO/sim/sim_sensors.py --water-depth "$WATER_DEPTH" --dvl-noise "$DVL_NOISE" > $LOGS/sim_sensors.log 2>&1 &
-node robotx_graey_2026.api.navigation.nav_ekf_bridge nav_ekf_bridge
-node robotx_graey_2026.api.gui.gui_node gui_node
-node robotx_graey_2026.api.navigation.pos_server pos_server
+node graey_onyx.api.navigation.nav_ekf_bridge nav_ekf_bridge
+node graey_onyx.api.gui.gui_node gui_node
+node graey_onyx.api.navigation.pos_server pos_server
 python3 $REPO/sim/set_origin.py --lat "$HOME_LAT" --lon "$HOME_LON" > $LOGS/set_origin.log 2>&1 &
 
 # The sonar side, as on Graey: the relay passes VN-100 + DVL out of ROS (it quits

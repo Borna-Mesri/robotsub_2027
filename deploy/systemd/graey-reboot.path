@@ -2,7 +2,7 @@
 Description=Watch for a reboot request from the Graey GUI
 
 [Path]
-PathExists=/home/graey/robotx_ws/logs/reboot.request
+PathExists=/home/graey/robosub_ws/logs/reboot.request
 
 [Install]
 WantedBy=multi-user.target

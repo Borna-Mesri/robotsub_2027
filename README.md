@@ -4,7 +4,7 @@ Autonomy software for **Graey**, Team Inspiration's autonomous underwater vehicl
 for **RoboSub 2027** (Irvine, CA, Aug 10-15, 2027). ROS 2 Humble, Python 3.10.
 
 This is a pruned fork of the team's
-[`robotx_graey_2026`](https://github.com/InspirationRobotics/robotx_graey_2026)
+[`graey_onyx`](https://github.com/InspirationRobotics/graey_onyx)
 (RobotX 2026). Only a small, proven core was kept; everything RoboSub-specific is
 being built new. Project rules and the phased plan are in [CLAUDE.md](CLAUDE.md).
 
@@ -58,9 +58,9 @@ scripts/run_container.sh graey   # container robosub_graey, ~/robosub_ws -> /roo
 ```bash
 # inside the container, after MAVProxy is up (ROBOSUB_VEHICLE picks config/<vehicle>/)
 colcon build && source install/setup.bash
-ros2 launch robotx_graey_2026 core.launch.py                 # kill switch, sensors, navigation
-ros2 launch robotx_graey_2026 core.launch.py waypoint_mission_enabled:=true   # + pool waypoint test (dry run)
-ros2 launch robotx_graey_2026 core.launch.py robosub_mission_enabled:=true    # + competition run (dry run)
+ros2 launch graey_onyx core.launch.py                 # kill switch, sensors, navigation
+ros2 launch graey_onyx core.launch.py waypoint_mission_enabled:=true   # + pool waypoint test (dry run)
+ros2 launch graey_onyx core.launch.py robosub_mission_enabled:=true    # + competition run (dry run)
 ```
 
 The competition run (`robosub_mission`, settings in `config/graey/params.yaml`) follows the
@@ -80,11 +80,11 @@ Test without hardware:
 ```bash
 python3 -m pytest test                       # unit tests, in the container
 PYTHONPATH=. python3 test/test_robosub_plan.py   # pure mission tests, any laptop (no ROS)
-ros2 launch robotx_graey_2026 sitl.launch.py # navigation stack against synthetic sensors
+ros2 launch graey_onyx sitl.launch.py # navigation stack against synthetic sensors
 ```
 
 ## Credits and license
 
-MIT licensed (see [LICENSE](LICENSE)). Based on `robotx_graey_2026` by Team Inspiration's
+MIT licensed (see [LICENSE](LICENSE)). Based on `graey_onyx` by Team Inspiration's
 RobotX 2026 software team, including Beichen530, Ruth Tu, Chris, Chase, Vakamudi and
 1npk412 (from the upstream git history).

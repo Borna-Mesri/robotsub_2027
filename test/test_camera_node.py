@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from robotx_graey_2026.api.vision.camera_node import image_fields
+from graey_onyx.api.vision.camera_node import image_fields
 
 
 class CameraNodeTests(unittest.TestCase):

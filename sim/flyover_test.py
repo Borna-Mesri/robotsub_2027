@@ -22,7 +22,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 from sim_sonar import PIPE_R, build_world                                 # noqa: E402
-from robotx_graey_2026.api.pixhawk.mavlink import MODE_GUIDED, Link, mavutil  # noqa: E402
+from graey_onyx.api.pixhawk.mavlink import MODE_GUIDED, Link, mavutil  # noqa: E402
 
 MAP = "http://127.0.0.1:8095"
 RESEND_S, REACHED_M = 20.0, 0.3

@@ -12,7 +12,7 @@ import types
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from mission_input_gate import MissionInputGate
-from robotx_graey_2026.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
+from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
 
 def install_continuous_broadcast():
     """Keep subnet outputs broadcasting even after a QGC client replies."""

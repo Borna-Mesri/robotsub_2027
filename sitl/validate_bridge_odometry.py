@@ -18,8 +18,8 @@ import time
 
 os.environ['MAVLINK20'] = '1'
 from pymavlink import mavutil
-from robotx_graey_2026.api.navigation.bridge_estimator import BridgeEstimator
-from robotx_graey_2026.api.navigation.odometry_profile import PROFILE
+from graey_onyx.api.navigation.bridge_estimator import BridgeEstimator
+from graey_onyx.api.navigation.odometry_profile import PROFILE
 
 
 def run(binary):

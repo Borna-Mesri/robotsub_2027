@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 class FirmwareProfileTests(unittest.TestCase):
     def test_parameter_poll_spreads_complete_profile_without_tail_starvation(self):
-        path=Path(__file__).parents[1]/'robotx_graey_2026/api/navigation/fused_nav_bridge.py'
+        path=Path(__file__).parents[1]/'graey_onyx/api/navigation/fused_nav_bridge.py'
         tree=ast.parse(path.read_text())
         method=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='request_parameters')
         profile={f'PARAM{i}':i for i in range(25)}
@@ -29,7 +29,7 @@ class FirmwareProfileTests(unittest.TestCase):
             env.pop(key,None)
         env.update(settings)
         return subprocess.run([sys.executable,'-c',
-            'import json; from robotx_graey_2026.api.navigation.odometry_profile import PROFILE,SHALLOW_LIMITS; print(json.dumps([PROFILE,SHALLOW_LIMITS]))'],
+            'import json; from graey_onyx.api.navigation.odometry_profile import PROFILE,SHALLOW_LIMITS; print(json.dumps([PROFILE,SHALLOW_LIMITS]))'],
             env=env,text=True,capture_output=True)
 
     def test_default_preserves_live_45(self):

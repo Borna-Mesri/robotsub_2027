@@ -7,7 +7,7 @@ from unittest.mock import Mock
 
 class ConnectionPolicyTests(unittest.TestCase):
     def watchdog(self, mode='GUIDED', source='RF'):
-        path = Path(__file__).parents[1]/'robotx_graey_2026/api/pixhawk/kill_switch.py'
+        path = Path(__file__).parents[1]/'graey_onyx/api/pixhawk/kill_switch.py'
         tree = ast.parse(path.read_text())
         cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and
                    any(isinstance(m, ast.FunctionDef) and m.name == 'tick' for m in n.body))

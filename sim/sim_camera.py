@@ -35,7 +35,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import cv2
 import numpy as np
 
-from robotx_graey_2026.api.vision.led_boxes import MAGNET_PX
+from graey_onyx.api.vision.led_boxes import MAGNET_PX
 
 W, H = 640, 360
 HFOV = math.radians(float(os.environ.get("SIM_CAM_HFOV", "55")))   # in water (narrower than in air)

@@ -1,5 +1,5 @@
 import unittest
-from robotx_graey_2026.api.navigation.dvl_report import validate_report
+from graey_onyx.api.navigation.dvl_report import validate_report
 
 
 class DVLReportTests(unittest.TestCase):

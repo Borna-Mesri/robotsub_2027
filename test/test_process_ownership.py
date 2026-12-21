@@ -11,8 +11,8 @@ from types import SimpleNamespace as NS
 from unittest.mock import Mock
 from urllib.parse import urlparse, parse_qs
 
-from robotx_graey_2026.api.process_ownership import ProcessOwnership, executable_pids
-from robotx_graey_2026.api.navigation.bridge_identity import BridgeIdentity
+from graey_onyx.api.process_ownership import ProcessOwnership, executable_pids
+from graey_onyx.api.navigation.bridge_identity import BridgeIdentity
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,7 +26,7 @@ class LockTests(unittest.TestCase):
                         GRAEY_RUNTIME_SCOPE='test', PYTHONPATH=str(ROOT))
 
     def contender(self):
-        script = '''from robotx_graey_2026.api.process_ownership import ProcessOwnership
+        script = '''from graey_onyx.api.process_ownership import ProcessOwnership
 with ProcessOwnership('bridge'):
     print('ACQUIRED', flush=True)
 '''
@@ -43,7 +43,7 @@ with ProcessOwnership('bridge'):
         self.assertEqual(self.contender().returncode, 0)
 
     def test_crash_releases_lock_without_deleting_file(self):
-        script = '''from robotx_graey_2026.api.process_ownership import ProcessOwnership
+        script = '''from graey_onyx.api.process_ownership import ProcessOwnership
 import time
 with ProcessOwnership('bridge'):
     print('READY', flush=True)

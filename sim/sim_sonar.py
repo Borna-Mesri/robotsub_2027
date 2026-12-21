@@ -39,9 +39,9 @@ import time
 
 import numpy as np
 
-from robotx_graey_2026.api.pixhawk.mavlink import Link
-from robotx_graey_2026.api.sonar import settings as S
-from robotx_graey_2026.api.sonar.sweep import Sweep
+from graey_onyx.api.pixhawk.mavlink import Link
+from graey_onyx.api.sonar import settings as S
+from graey_onyx.api.sonar.sweep import Sweep
 
 from sonar_physics import World
 from sonar_physics import ping as physics_ping

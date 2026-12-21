@@ -14,9 +14,9 @@ with a person at the kill switch.
 """
 import math
 
-from robotx_graey_2026.api.navigation import robosub_plan as plan
-from robotx_graey_2026.api.navigation.mission_base import MissionBase, S
-from robotx_graey_2026.api.node_util import run
+from graey_onyx.api.navigation import robosub_plan as plan
+from graey_onyx.api.navigation.mission_base import MissionBase, S
+from graey_onyx.api.node_util import run
 
 
 class RobosubMission(MissionBase):

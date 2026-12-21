@@ -15,7 +15,7 @@ import depthai as dai
 from rclpy.node import Node
 from sensor_msgs.msg import CompressedImage, Image
 
-from robotx_graey_2026.api.node_util import run
+from graey_onyx.api.node_util import run
 
 
 def image_fields(frame):

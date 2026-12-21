@@ -2,13 +2,13 @@
 import ast
 from pathlib import Path
 import unittest
-from robotx_graey_2026.api.navigation.continuous_supervisor import ContinuousSupervisor, Observation
+from graey_onyx.api.navigation.continuous_supervisor import ContinuousSupervisor, Observation
 
 ROOT = Path(__file__).parents[1]
 
 class ContinuousOnlyTests(unittest.TestCase):
     def test_no_source_command_or_legacy_bridge_entrypoint(self):
-        nav = ROOT/'robotx_graey_2026/api/navigation'
+        nav = ROOT/'graey_onyx/api/navigation'
         self.assertFalse((nav/'supervisor_logic.py').exists())
         self.assertFalse((nav/'nav_ekf_bridge.py').exists())
         for name in ('navigation_supervisor.py', 'continuous_supervisor.py', 'fused_nav_bridge.py'):

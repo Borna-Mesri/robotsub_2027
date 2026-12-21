@@ -31,7 +31,7 @@ def assess(bridge, supervisor, controller):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', default='/root/robotx_ws/logs/waypoint-preflight.json')
+    parser.add_argument('--output', default='/root/robosub_ws/logs/waypoint-preflight.json')
     args = parser.parse_args()
     import rclpy
     from std_msgs.msg import String

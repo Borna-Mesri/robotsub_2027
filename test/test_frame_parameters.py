@@ -9,7 +9,7 @@ class FrameParameters(unittest.TestCase):
     def check_offset(self, offset):
         import rclpy
         from rclpy.parameter import Parameter
-        from robotx_graey_2026.api.navigation import vn100_node
+        from graey_onyx.api.navigation import vn100_node
         rclpy.init(args=['--ros-args', '-p', 'yaw_offset_deg:='+str(offset)])
         nodes = []
         try:

@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from robotx_graey_2026.api.pixhawk.identity import (
+from graey_onyx.api.pixhawk.identity import (
     COMPANION_COMPONENT, COMPANION_SYSTEM, FCU_COMPONENT, FCU_SYSTEM)
 
 

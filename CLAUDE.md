@@ -4,7 +4,7 @@
 ## What this project is
 Autonomy software for **Graey**, Team Inspiration's autonomous underwater vehicle (AUV),
 for the **RoboSub 2027** competition. This repository is a fork of the team's
-`robotx_graey_2026` repo (ROS 2 Humble, MIT license), which was written for the RobotX
+`graey_onyx` repo (ROS 2 Humble, MIT license), which was written for the RobotX
 competition. It and the team's `robosub_2026` repo are the references for this project.
 
 The plan: trash most of it, keep a small proven core (MAVLink link, kill switch, mission base,
@@ -41,12 +41,13 @@ Graey is reachable over key-based SSH as `ssh sub` (`graey@192.168.8.105` on WiF
 may be live while you work, so:
 - Inspecting (logs, status, files, `systemctl status`, `docker ps`) is fine.
 - Never request, store, or echo passwords, tokens, or keys. Don't `cat` files that look like secrets.
-- The live checkout `~/robotx_ws/src/robotx_graey_2026` is what `graey-ros` runs. Leave it alone.
-  RoboSub work lives in `~/robosub_ws/src/graey_onyx_2027` (branch `main`).
-- To build or test without touching the live install: `docker cp` the working copy into the
-  `graey` container under `/tmp/robosub_ws/src` and `colcon build --base-paths src` there. Run
-  any test node with `ROS_DOMAIN_ID` set to something other than the live stack's, and point
-  `mavlink` at an unused port, so nothing reaches the live stack or the Cube.
+- Since 2026-12-20 the services `graey-mavproxy` and `graey-ros` run this repo
+  (`~/robosub_ws/src/graey_onyx_2027`, branch `main`, ROS package `graey_onyx`) in the
+  `robosub_graey` container. Rebuilding `~/robosub_ws/install` changes what runs at the next
+  restart. The old RobotX stack (`~/robotx_ws`, container `graey`) is kept only for
+  `deploy/switch_to_robosub.sh --rollback`; leave it alone.
+- Run any test node with `ROS_DOMAIN_ID` set to something other than the live stack's, and
+  point `mavlink` at an unused port, so nothing reaches the live stack or the Cube.
 - Write what you learn to `docs/private/graey-findings.md` (not committed) and flag anything that
   differs from the upstream README.
 

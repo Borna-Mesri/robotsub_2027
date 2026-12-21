@@ -1,6 +1,6 @@
 import math
 import unittest
-from robotx_graey_2026.api.navigation.track_north import TrackNorth
+from graey_onyx.api.navigation.track_north import TrackNorth
 
 
 class TrackTests(unittest.TestCase):

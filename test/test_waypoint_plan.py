@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 import unittest
 
-from robotx_graey_2026.api.navigation.waypoint_plan import describe, parse_waypoints
+from graey_onyx.api.navigation.waypoint_plan import describe, parse_waypoints
 
 ROOT = Path(__file__).parents[1]
 
@@ -46,19 +46,19 @@ class ParseWaypointsTests(unittest.TestCase):
 class MissionSafetyDefaultsTests(unittest.TestCase):
     def test_dry_run_defaults_true(self):
         """mission_base must keep dry_run defaulting to True (CLAUDE.md safety rule)."""
-        tree = ast.parse((ROOT / 'robotx_graey_2026/api/navigation/mission_base.py').read_text())
+        tree = ast.parse((ROOT / 'graey_onyx/api/navigation/mission_base.py').read_text())
         defaults = {n.args[0].value: n.args[1] for n in ast.walk(tree)
                     if isinstance(n, ast.Call) and getattr(n.func, 'id', '') == 'p'
                     and len(n.args) == 2 and isinstance(n.args[0], ast.Constant)}
         self.assertIs(defaults['dry_run'].value, True)
 
     def test_waypoint_mission_does_not_override_dry_run(self):
-        src = (ROOT / 'robotx_graey_2026/api/navigation/waypoint_mission.py').read_text()
+        src = (ROOT / 'graey_onyx/api/navigation/waypoint_mission.py').read_text()
         self.assertNotIn("p('dry_run'", src)
         self.assertNotIn('self.dry =', src)
 
     def test_waypoint_mission_has_no_gps_or_gui(self):
-        tree = ast.parse((ROOT / 'robotx_graey_2026/api/navigation/waypoint_mission.py').read_text())
+        tree = ast.parse((ROOT / 'graey_onyx/api/navigation/waypoint_mission.py').read_text())
         imported = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
         for name in imported:
             for banned in ('gps', 'waypoint_logic', 'api.gui', 'api.comms', 'geographic'):

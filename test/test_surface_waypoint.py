@@ -1,7 +1,7 @@
 import unittest
 import test_waypoint as fixtures
-from robotx_graey_2026.api.navigation.waypoint_logic import WaypointRun, validate_plan
-from robotx_graey_2026.api.navigation.continuous_supervisor import ContinuousSupervisor, Observation
+from graey_onyx.api.navigation.waypoint_logic import WaypointRun, validate_plan
+from graey_onyx.api.navigation.continuous_supervisor import ContinuousSupervisor, Observation
 
 
 class SurfaceWaypointTests(unittest.TestCase):

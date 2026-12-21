@@ -3,8 +3,8 @@ import json, math, os, signal, subprocess, threading, time, urllib.request
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pymavlink import mavutil
-from robotx_graey_2026.api.navigation.waypoint_logic import ne_to_geo, geo_to_ne
-from robotx_graey_2026.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
+from graey_onyx.api.navigation.waypoint_logic import ne_to_geo, geo_to_ne
+from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
 
 ROOT=Path(__file__).resolve().parents[1]
 STATE={'truth':None,'plan':None,'error':None,'origin':None}

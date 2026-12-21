@@ -8,7 +8,7 @@ from unittest.mock import Mock
 
 class PilotOwnershipTests(TestCase):
     def setUp(self):
-        path=Path(__file__).parents[1]/'robotx_graey_2026/api/pixhawk/kill_switch.py'
+        path=Path(__file__).parents[1]/'graey_onyx/api/pixhawk/kill_switch.py'
         tree=ast.parse(path.read_text())
         tree.body=[n for n in tree.body if isinstance(n,(ast.ClassDef,ast.FunctionDef))]
         ns=dict(Node=object,PWM_MIN=800,PWM_MAX=2200,CMD_HOLD_S=3.,MODE_RESEND_S=1.,

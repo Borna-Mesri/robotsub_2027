@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import sonar_map                     # noqa: E402
 from sim_sonar import SimSonar       # noqa: E402
 
-from robotx_graey_2026.api.sonar import webview      # noqa: E402
+from graey_onyx.api.sonar import webview      # noqa: E402
 
 made = []
 

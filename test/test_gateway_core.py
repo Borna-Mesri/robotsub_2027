@@ -1,6 +1,6 @@
 import unittest
 from types import SimpleNamespace
-from robotx_graey_2026.api.pixhawk.gateway_core import GatewayPolicy
+from graey_onyx.api.pixhawk.gateway_core import GatewayPolicy
 
 
 def message(mid,component=198,**fields):

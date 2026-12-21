@@ -12,15 +12,15 @@ from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 os.environ.update(ROS_DOMAIN_ID='121',ROS_LOCALHOST_ONLY='1',GRAEY_RUNTIME_SCOPE='gateway-smoke')
-from robotx_graey_2026.api.pixhawk.mavlink import Link,mavutil
-from robotx_graey_2026.api.pixhawk import telemetry_gateway
+from graey_onyx.api.pixhawk.mavlink import Link,mavutil
+from graey_onyx.api.pixhawk import telemetry_gateway
 
 
 def test_gateway_does_not_shadow_rclpy_publishers_property():
     """The real rclpy Node exposes ``publishers`` as read-only."""
     source = Path(telemetry_gateway.__file__).read_text(encoding='utf-8')
     assert 'self.publishers=' not in source
-import robotx_graey_2026.api.node_util as node_util
+import graey_onyx.api.node_util as node_util
 import rclpy
 from rclpy.node import Node
 from rclpy.executors import SingleThreadedExecutor

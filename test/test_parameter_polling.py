@@ -5,13 +5,13 @@ from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import Mock
 
-from robotx_graey_2026.api.navigation.odometry_profile import PROFILE
+from graey_onyx.api.navigation.odometry_profile import PROFILE
 COMPASS_PARAMS=tuple(PROFILE)+('COMPASS_LEARN',)
 
 
 class ParameterPollingTests(unittest.TestCase):
     def setUp(self):
-        path=Path(__file__).parents[1]/'robotx_graey_2026/api/navigation/fused_nav_bridge.py'
+        path=Path(__file__).parents[1]/'graey_onyx/api/navigation/fused_nav_bridge.py'
         tree=ast.parse(path.read_text())
         cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='FusedNavBridge')
         method=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='request_parameters')

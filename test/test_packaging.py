@@ -26,7 +26,7 @@ class PackagingTests(unittest.TestCase):
         ids = []
         for path in ('pixhawk/kill_switch.py', 'navigation/fused_nav_bridge.py',
                      'navigation/sitl_sensor_sim.py'):
-            tree = ast.parse((ROOT/'robotx_graey_2026/api'/path).read_text())
+            tree = ast.parse((ROOT/'graey_onyx/api'/path).read_text())
             calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
                      and isinstance(n.func, ast.Name) and n.func.id == 'Link']
             self.assertEqual(len(calls), 1)

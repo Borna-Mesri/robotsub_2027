@@ -1,7 +1,7 @@
 """Both OAK-D cameras as ROS 2 image topics: /graey/camera/{forward,down}/image_raw[/compressed].
 
-    ros2 launch robotx_graey_2026 cameras.launch.py              # + Foxglove viewer on port 8765
-    ros2 launch robotx_graey_2026 cameras.launch.py viewer:=false
+    ros2 launch graey_onyx cameras.launch.py              # + Foxglove viewer on port 8765
+    ros2 launch graey_onyx cameras.launch.py viewer:=false
 
 Device MXIDs and resolution come from config/<vehicle>/params.yaml (camera_forward, camera_down).
 """
@@ -14,7 +14,7 @@ from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
-PKG = 'robotx_graey_2026'
+PKG = 'graey_onyx'
 
 
 def generate_launch_description():

@@ -2,7 +2,7 @@
 import copy
 import math
 import unittest
-from robotx_graey_2026.api.navigation.waypoint_logic import WaypointRun, ne_to_geo, geo_to_ne, validate_plan
+from graey_onyx.api.navigation.waypoint_logic import WaypointRun, ne_to_geo, geo_to_ne, validate_plan
 
 
 class WaypointTests(unittest.TestCase):

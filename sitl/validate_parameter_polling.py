@@ -16,10 +16,10 @@ import tempfile
 import time
 from types import SimpleNamespace as NS
 
-from robotx_graey_2026.api.navigation.odometry_profile import PROFILE
-from robotx_graey_2026.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
+from graey_onyx.api.navigation.odometry_profile import PROFILE
+from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
 COMPASS_PARAMS=tuple(PROFILE)+('COMPASS_LEARN',)
-from robotx_graey_2026.api.pixhawk.mavlink import Link
+from graey_onyx.api.pixhawk.mavlink import Link
 
 
 def main():
@@ -32,7 +32,7 @@ def main():
     probe=socket.socket();probe.bind(('127.0.0.1',6170));probe.close()
     defaults=dict(PROFILE,SYSID_THISMAV=FCU_SYSTEM,COMPASS_ENABLE=1,COMPASS_USE=0,COMPASS_LEARN=0,EK2_ENABLE=0)
     (stage/'defaults.parm').write_text('\n'.join(f'{k} {v}' for k,v in defaults.items()))
-    path=root/'robotx_graey_2026/api/navigation/fused_nav_bridge.py'
+    path=root/'graey_onyx/api/navigation/fused_nav_bridge.py'
     tree=ast.parse(path.read_text());cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='FusedNavBridge')
     method=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='request')
     namespace=dict(PROFILE=PROFILE,COMPASS_PARAMS=COMPASS_PARAMS)

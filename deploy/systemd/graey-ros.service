@@ -8,8 +8,8 @@ Type=simple
 Restart=always
 RestartSec=5
 # GRAEY_FIRMWARE_PROFILE=4.7 matches the Cube's ArduSub 4.7 firmware (odometry_profile.py).
-ExecStart=/usr/bin/docker exec -e GRAEY_FIRMWARE_PROFILE=4.7 -e OPENBLAS_NUM_THREADS=1 robosub_graey bash -c "umask 0002; source /opt/ros/humble/setup.bash && source /root/robosub_ws/install/setup.bash && ros2 launch robotx_graey_2026 core.launch.py continuous_fusion:=true surface_pressure_hpa:=0.0"
-ExecStop=-/usr/bin/docker exec robosub_graey pkill -INT -f "^/usr/bin/python3 /opt/ros/humble/bin/ros2 launch robotx_graey_2026 core.launch.py"
+ExecStart=/usr/bin/docker exec -e GRAEY_FIRMWARE_PROFILE=4.7 -e OPENBLAS_NUM_THREADS=1 robosub_graey bash -c "umask 0002; source /opt/ros/humble/setup.bash && source /root/robosub_ws/install/setup.bash && ros2 launch graey_onyx core.launch.py continuous_fusion:=true surface_pressure_hpa:=0.0"
+ExecStop=-/usr/bin/docker exec robosub_graey pkill -INT -f "^/usr/bin/python3 /opt/ros/humble/bin/ros2 launch graey_onyx core.launch.py"
 StandardOutput=append:/home/graey/robosub_ws/logs/graey-ros.log
 StandardError=append:/home/graey/robosub_ws/logs/graey-ros.log
 

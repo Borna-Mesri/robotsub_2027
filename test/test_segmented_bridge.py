@@ -5,13 +5,13 @@ from pathlib import Path
 from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import Mock
-from robotx_graey_2026.api.navigation.relative_estimator import RelativeEstimator
-from robotx_graey_2026.api.navigation.continuous_estimator import ContinuousEstimator
+from graey_onyx.api.navigation.relative_estimator import RelativeEstimator
+from graey_onyx.api.navigation.continuous_estimator import ContinuousEstimator
 
 
 class SegmentedBridgeTests(unittest.TestCase):
     def test_retired_segment_checks_do_not_apply_heading(self):
-        path=Path(__file__).parents[1]/'robotx_graey_2026/api/navigation/fused_nav_bridge.py'
+        path=Path(__file__).parents[1]/'graey_onyx/api/navigation/fused_nav_bridge.py'
         tree=ast.parse(path.read_text())
         method=next(n for c in tree.body if isinstance(c,ast.ClassDef)
                     for n in c.body if isinstance(n,ast.FunctionDef) and n.name=='mission_alignment_status')

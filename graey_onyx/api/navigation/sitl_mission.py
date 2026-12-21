@@ -11,12 +11,12 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from robotx_graey_2026.api.steady_node import SteadyNode as Node
+from graey_onyx.api.steady_node import SteadyNode as Node
 from std_msgs.msg import String
 
-from robotx_graey_2026.api.node_util import run
-from robotx_graey_2026.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
-from robotx_graey_2026.api.pixhawk.mavlink import Link, MODE_GUIDED, MODE_MANUAL, mavutil
+from graey_onyx.api.node_util import run
+from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
+from graey_onyx.api.pixhawk.mavlink import Link, MODE_GUIDED, MODE_MANUAL, mavutil
 
 
 def offset_gps(lat, lon, north_m, east_m):

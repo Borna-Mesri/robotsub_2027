@@ -10,7 +10,7 @@ Sent until the EKF confirms it (GPS_GLOBAL_ORIGIN), then exits.
 import argparse
 import time
 
-from robotx_graey_2026.api.pixhawk.mavlink import Link
+from graey_onyx.api.pixhawk.mavlink import Link
 
 
 def main():

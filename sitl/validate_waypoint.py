@@ -10,7 +10,7 @@ import time
 import threading
 import urllib.request
 import uuid
-from robotx_graey_2026.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
+from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
 
 
 def api(body=None):
@@ -39,7 +39,7 @@ def main():
     if args.abort_during_hold:
         if args.dive:parser.error('Surface hold does not apply to a dive mission')
         args.abort=True
-    from robotx_graey_2026.api.navigation.waypoint_logic import ne_to_geo
+    from graey_onyx.api.navigation.waypoint_logic import ne_to_geo
     root=Path(__file__).resolve().parents[1]
     folder=root/'sitl/logs'/('waypoint-'+uuid.uuid4().hex[:10]);folder.mkdir(parents=True)
     env=dict(os.environ,SITL_LOG_DIR=str(folder),SITL_RUN_DIR=str(folder/'runtime'),

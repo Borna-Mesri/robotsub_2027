@@ -1,6 +1,6 @@
 import math
 import unittest
-from robotx_graey_2026.api.navigation.course_heading import CourseHeading
+from graey_onyx.api.navigation.course_heading import CourseHeading
 
 
 class CourseHeadingTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 """Regression coverage for removal of automatic alignment fusion gating."""
 import unittest
-from robotx_graey_2026.api.navigation.continuous_estimator import ContinuousEstimator
-from robotx_graey_2026.api.navigation.bridge_estimator import yaw
+from graey_onyx.api.navigation.continuous_estimator import ContinuousEstimator
+from graey_onyx.api.navigation.bridge_estimator import yaw
 
 class EKFFusionTests(unittest.TestCase):
     def test_gps_and_dvl_dropouts_do_not_start_or_clear_a_manual_reference(self):

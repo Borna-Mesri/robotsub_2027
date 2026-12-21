@@ -1,6 +1,6 @@
 import unittest
 import test_bridge_estimator as fixtures
-from robotx_graey_2026.api.navigation.automatic_recovery import AutomaticRecovery
+from graey_onyx.api.navigation.automatic_recovery import AutomaticRecovery
 
 
 class AutomaticRecoveryTests(unittest.TestCase):

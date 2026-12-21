@@ -4,7 +4,7 @@ import os
 import sys
 import traceback
 from contextlib import nullcontext
-from robotx_graey_2026.api.process_ownership import ProcessOwnership
+from graey_onyx.api.process_ownership import ProcessOwnership
 
 import rclpy
 

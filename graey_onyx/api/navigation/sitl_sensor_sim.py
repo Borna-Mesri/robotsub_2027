@@ -11,13 +11,13 @@ import os
 import time
 
 from geometry_msgs.msg import TwistWithCovarianceStamped
-from robotx_graey_2026.api.steady_node import SteadyNode as Node
+from graey_onyx.api.steady_node import SteadyNode as Node
 from sensor_msgs.msg import Imu
 from std_msgs.msg import Bool, Float32, String
 
-from robotx_graey_2026.api.node_util import run
-from robotx_graey_2026.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
-from robotx_graey_2026.api.pixhawk.mavlink import Link, mavutil
+from graey_onyx.api.node_util import run
+from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
+from graey_onyx.api.pixhawk.mavlink import Link, mavutil
 from .bridge_estimator import yaw_rotate
 
 

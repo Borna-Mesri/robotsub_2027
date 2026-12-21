@@ -4,19 +4,19 @@ import json
 import math
 import statistics
 from collections import deque
-from robotx_graey_2026.api.navigation.relative_estimator import RelativeEstimator
-from robotx_graey_2026.api.navigation.continuous_estimator import ContinuousEstimator
+from graey_onyx.api.navigation.relative_estimator import RelativeEstimator
+from graey_onyx.api.navigation.continuous_estimator import ContinuousEstimator
 from pathlib import Path
 from types import SimpleNamespace as NS
 import unittest
-from robotx_graey_2026.api.navigation.prepare_recovery import recover_ingress
+from graey_onyx.api.navigation.prepare_recovery import recover_ingress
 from unittest.mock import Mock
 
-from robotx_graey_2026.api.navigation.bridge_estimator import BridgeEstimator, yaw
-from robotx_graey_2026.api.navigation.odometry_profile import PROFILE
-from robotx_graey_2026.api.navigation.automatic_recovery import AutomaticRecovery
-from robotx_graey_2026.api.navigation.land_north import LandNorth
-from robotx_graey_2026.api.navigation.track_north import TrackNorth
+from graey_onyx.api.navigation.bridge_estimator import BridgeEstimator, yaw
+from graey_onyx.api.navigation.odometry_profile import PROFILE
+from graey_onyx.api.navigation.automatic_recovery import AutomaticRecovery
+from graey_onyx.api.navigation.land_north import LandNorth
+from graey_onyx.api.navigation.track_north import TrackNorth
 
 
 class TransportTests(unittest.TestCase):
@@ -157,7 +157,7 @@ class TransportTests(unittest.TestCase):
         self.b.est.align_known_heading.assert_not_called()
 
     def setUp(self):
-        path = Path(__file__).parents[1]/'robotx_graey_2026/api/navigation/fused_nav_bridge.py'
+        path = Path(__file__).parents[1]/'graey_onyx/api/navigation/fused_nav_bridge.py'
         tree = ast.parse(path.read_text())
         tree.body = [n for n in tree.body if isinstance(n, ast.ClassDef)]
         self.clock = NS(now=10.)

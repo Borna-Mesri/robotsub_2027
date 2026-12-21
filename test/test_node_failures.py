@@ -11,7 +11,7 @@ from unittest.mock import Mock
 
 class NodeFailureTests(unittest.TestCase):
     def test_callback_failure_is_logged_and_exits_nonzero(self):
-        path=Path(__file__).parents[1]/'robotx_graey_2026/api/node_util.py'
+        path=Path(__file__).parents[1]/'graey_onyx/api/node_util.py'
         tree=ast.parse(path.read_text())
         tree.body=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='_run']
         node=Mock()

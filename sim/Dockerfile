@@ -15,5 +15,5 @@ RUN git clone --depth 1 --branch ArduSub-4.5.7 https://github.com/ArduPilot/ardu
 WORKDIR /opt/ardupilot
 RUN ./waf configure --board sitl && ./waf sub
 
-WORKDIR /root/robotx_ws/src/robotx_graey_2026
+WORKDIR /root/robosub_ws/src/graey_onyx
 CMD ["bash"]

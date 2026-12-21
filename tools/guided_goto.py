@@ -12,8 +12,8 @@ import math
 import sys
 import time
 
-from robotx_graey_2026.api.navigation.frames import body_to_world
-from robotx_graey_2026.api.pixhawk.mavlink import Link
+from graey_onyx.api.navigation.frames import body_to_world
+from graey_onyx.api.pixhawk.mavlink import Link
 
 fwd = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
 

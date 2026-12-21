@@ -1,8 +1,8 @@
 import math
 import unittest
-from robotx_graey_2026.api.navigation.north_alignment import NorthAlignment
-from robotx_graey_2026.api.navigation.bridge_estimator import BridgeEstimator, rotate, yaw_rotate, yaw
-from robotx_graey_2026.api.navigation.vn_protocol import packet, checked, transact, relative_heading
+from graey_onyx.api.navigation.north_alignment import NorthAlignment
+from graey_onyx.api.navigation.bridge_estimator import BridgeEstimator, rotate, yaw_rotate, yaw
+from graey_onyx.api.navigation.vn_protocol import packet, checked, transact, relative_heading
 
 
 class NorthTests(unittest.TestCase):

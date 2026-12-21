@@ -25,7 +25,7 @@ from rclpy.node import Node
 from sensor_msgs.msg import Imu
 from std_msgs.msg import Bool, Float32
 
-from robotx_graey_2026.api.pixhawk.mavlink import Link, mavutil
+from graey_onyx.api.pixhawk.mavlink import Link, mavutil
 
 SIM_STATE_ID = 108
 

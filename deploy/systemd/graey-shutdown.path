@@ -2,7 +2,7 @@
 Description=Watch for a shutdown request from the Graey GUI
 
 [Path]
-PathExists=/home/graey/robotx_ws/logs/shutdown.request
+PathExists=/home/graey/robosub_ws/logs/shutdown.request
 
 [Install]
 WantedBy=multi-user.target

@@ -20,7 +20,7 @@ from std_srvs.srv import Trigger
 from sensor_msgs.msg import Imu
 import serial
 
-from robotx_graey_2026.api.node_util import run
+from graey_onyx.api.node_util import run
 from .vn_protocol import relative_heading, checked, transact
 from .vn_calibration import VNCalibration
 from .maintenance_safety import require_maintenance, calibration_reason

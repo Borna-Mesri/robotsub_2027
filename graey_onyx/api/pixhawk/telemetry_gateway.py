@@ -15,8 +15,8 @@ GUI_SNAPSHOT_KINDS=frozenset({
 
 
 def main():
-    from robotx_graey_2026.api.steady_node import SteadyNode as Node
-    from robotx_graey_2026.api.node_util import run
+    from graey_onyx.api.steady_node import SteadyNode as Node
+    from graey_onyx.api.node_util import run
     from std_msgs.msg import String
     from rcl_interfaces.msg import ParameterDescriptor
     from .mavlink import Link,mavutil

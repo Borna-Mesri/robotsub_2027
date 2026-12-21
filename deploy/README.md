@@ -24,7 +24,7 @@ flash silently loses.
 
 ## Install on a fresh Jetson
 
-Run from the repo root, `~/robotx_ws/src/robotx_graey_2026`:
+Run from the repo root, `~/robosub_ws/src/graey_onyx_2027`:
 
 ```bash
 sudo cp deploy/bin/graey-usb-watchdog.sh /usr/local/bin/
@@ -32,7 +32,7 @@ sudo chmod +x /usr/local/bin/graey-usb-watchdog.sh
 sudo cp deploy/systemd/graey-* /etc/systemd/system/
 sudo cp deploy/udev/99-graey-cube.rules /etc/udev/rules.d/
 sudo cp deploy/logrotate/graey /etc/logrotate.d/
-mkdir -p /home/graey/robotx_ws/logs
+mkdir -p /home/graey/robosub_ws/logs
 
 sudo udevadm control --reload-rules
 sudo systemctl daemon-reload
@@ -61,10 +61,10 @@ journalctl -u graey-ros -n 30
 
 ## How the GUI reboots the host from inside a container
 
-`run_container.sh` mounts `/home/graey/robotx_ws` as `/root/robotx_ws`, so the two
+`run_container.sh` mounts `/home/graey/robosub_ws` as `/root/robosub_ws`, so the two
 paths are the same directory. The GUI, running in the container, writes
-`/root/robotx_ws/logs/shutdown.request`; the host's `.path` unit is watching
-`/home/graey/robotx_ws/logs/shutdown.request` and sees it appear. A file is the
+`/root/robosub_ws/logs/shutdown.request`; the host's `.path` unit is watching
+`/home/graey/robosub_ws/logs/shutdown.request` and sees it appear. A file is the
 whole bridge — the container is never given a way to command the host directly.
 
 `graey-shutdown.service` deletes the request file *before* powering off. If the

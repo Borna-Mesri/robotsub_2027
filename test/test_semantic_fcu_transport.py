@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from robotx_graey_2026.api.pixhawk.ros_link import (
+from graey_onyx.api.pixhawk.ros_link import (
     FCU_RX_KINDS, RosTransport, SemanticMessage, mav_topic)
 
 

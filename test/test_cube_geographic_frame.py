@@ -1,7 +1,7 @@
 import math
 import unittest
-from robotx_graey_2026.api.navigation.continuous_estimator import ContinuousEstimator
-from robotx_graey_2026.api.navigation.waypoint_logic import geo_to_ne,ne_to_geo
+from graey_onyx.api.navigation.continuous_estimator import ContinuousEstimator
+from graey_onyx.api.navigation.waypoint_logic import geo_to_ne,ne_to_geo
 
 
 class CubeGeographicFrameTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class CubeGeographicFrameTests(unittest.TestCase):
         cube_geo=ne_to_geo(*status['position_ned'][:2],e.origin)
         for a,b in zip(cube_geo,geo):self.assertAlmostEqual(a,b,places=9)
         # GUI/Jetson target inverse now uses this same Cube origin.
-        from robotx_graey_2026.api.navigation.geographic_frame import GeographicFrame
+        from graey_onyx.api.navigation.geographic_frame import GeographicFrame
         frame=GeographicFrame.restore(status['map_transform'])
         for a,b in zip(frame.gps_to_local(*geo),expected):self.assertAlmostEqual(a,b,places=7)
 

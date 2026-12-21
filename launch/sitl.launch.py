@@ -27,13 +27,13 @@ def generate_launch_description():
         DeclareLaunchArgument('waypoint_east_m', default_value='1.0'),
         DeclareLaunchArgument('supervisor_mavlink', default_value='udpout:127.0.0.1:14557'),
         DeclareLaunchArgument('result_file', default_value=result_file),
-        Node(package='robotx_graey_2026', executable='fused_nav_bridge',
+        Node(package='graey_onyx', executable='fused_nav_bridge',
              additional_env={'GRAEY_RUNTIME_SCOPE': 'sitl'}, name='nav_ekf_bridge',
              parameters=[{'enabled': True, 'heading_reference_validated': True,
                           'auto_north_alignment': ParameterValue(LaunchConfiguration('auto_north_alignment'), value_type=bool),
                           'sitl_depth_topic': '/graey/sitl/depth_m',
                           'surface_pressure_hpa': ParameterValue(LaunchConfiguration('surface_pressure_hpa'), value_type=float)}], output='screen'),
-        Node(package='robotx_graey_2026', executable='navigation_supervisor',
+        Node(package='graey_onyx', executable='navigation_supervisor',
              additional_env={'GRAEY_RUNTIME_SCOPE': 'sitl'},
              name='navigation_supervisor', parameters=[{
                  'active': True, 'vehicle_validation_complete': True,
@@ -41,11 +41,11 @@ def generate_launch_description():
                  'heading_reference_validated': True,  # synthetic sensors share true-NED axes
                  'mavlink': LaunchConfiguration('supervisor_mavlink'),
                                   'reference_file': '/tmp/graey-sitl-navigation-reference.json'}], output='screen'),
-        Node(package='robotx_graey_2026', executable='sitl_sensor_sim',
+        Node(package='graey_onyx', executable='sitl_sensor_sim',
              parameters=[{'truth_only': True, 'control_fixture': ParameterValue(LaunchConfiguration('control_fixture'), value_type=bool), 'relative_yaw_offset_deg': ParameterValue(
                  LaunchConfiguration('relative_yaw_offset_deg'), value_type=float)}],
              name='sitl_sensor_sim', output='screen'),
-        Node(package='robotx_graey_2026', executable='sitl_mission',
+        Node(package='graey_onyx', executable='sitl_mission',
              condition=UnlessCondition(LaunchConfiguration('interactive_waypoint')),
              name='sitl_mission', parameters=[{
                  'home_lat': ParameterValue(home_lat, value_type=float),

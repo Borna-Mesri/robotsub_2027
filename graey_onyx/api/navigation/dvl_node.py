@@ -11,14 +11,14 @@ import json
 import socket
 import time
 from rcl_interfaces.msg import ParameterDescriptor
-from robotx_graey_2026.api.runtime_parameters import result, dvl_scale
+from graey_onyx.api.runtime_parameters import result, dvl_scale
 
 from rclpy.node import Node
 from std_msgs.msg import Bool, Float32, String
 from geometry_msgs.msg import TwistWithCovarianceStamped
 
-from robotx_graey_2026.api.node_util import run
-from robotx_graey_2026.api.navigation.dvl_report import validate_report
+from graey_onyx.api.node_util import run
+from graey_onyx.api.navigation.dvl_report import validate_report
 
 
 class DVLNode(Node):

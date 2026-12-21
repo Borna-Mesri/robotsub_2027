@@ -2,7 +2,7 @@
 import math
 import unittest
 
-from robotx_graey_2026.api.navigation import robosub_plan as plan
+from graey_onyx.api.navigation import robosub_plan as plan
 
 
 class RobosubPlanTests(unittest.TestCase):

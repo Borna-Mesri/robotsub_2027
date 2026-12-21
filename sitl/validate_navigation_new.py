@@ -9,7 +9,7 @@ import subprocess
 import time
 import urllib.request
 import uuid
-from robotx_graey_2026.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
+from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
 
 
 def api(body=None,path="/api/waypoint"):
@@ -64,13 +64,13 @@ def main():
                                 time.sleep(.2);continue
                             if startup.get('phase')!='ready':raise RuntimeError('Navigation startup failed: '+str(startup))
                             if b.get('instance')!=startup_instance:raise RuntimeError('Startup replaced bridge instance')
-                            from robotx_graey_2026.api.process_ownership import executable_pids
+                            from graey_onyx.api.process_ownership import executable_pids
                             result['startup_bridge_count']=len(executable_pids('fused_nav_bridge'))
                             if result['startup_bridge_count']!=1:raise RuntimeError('Expected exactly one bridge')
                             result['startup_requests']=startup_requests
                             fix=b['gps_observation']
                             # Target beyond the 10m initial corridor, with a lateral leg.
-                            from robotx_graey_2026.api.navigation.waypoint_logic import ne_to_geo
+                            from graey_onyx.api.navigation.waypoint_logic import ne_to_geo
                             lat,lon=ne_to_geo(12.,2.,(fix['lat'],fix['lon']))
                             plan=dict(lat=lat,lon=lon,mode='surface',map='geographic',alignment_corridor_confirmed=True)
                             preview=api(dict(action='preview',plan=plan))

@@ -44,13 +44,13 @@ import uuid
 from collections import OrderedDict
 
 from rcl_interfaces.msg import ParameterDescriptor
-from robotx_graey_2026.api.runtime_parameters import result,tether_timing
+from graey_onyx.api.runtime_parameters import result,tether_timing
 from rclpy.node import Node
 from std_msgs.msg import Bool, String
 
-from robotx_graey_2026.api.node_util import run
-from robotx_graey_2026.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
-from robotx_graey_2026.api.pixhawk.mavlink import (
+from graey_onyx.api.node_util import run
+from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
+from graey_onyx.api.pixhawk.mavlink import (
     Link,
     MODE_MANUAL,
     MODE_STABILIZE,

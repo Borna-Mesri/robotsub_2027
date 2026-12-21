@@ -10,7 +10,7 @@ class SteadyNodeTest(unittest.TestCase):
         class FakeNode:
             def __init__(self,*args,**kwargs): pass
             def create_timer(self,*args,**kwargs): return kwargs['clock']
-        tree=ast.parse((Path(__file__).parents[1]/'robotx_graey_2026/api/steady_node.py').read_text())
+        tree=ast.parse((Path(__file__).parents[1]/'graey_onyx/api/steady_node.py').read_text())
         tree.body=[n for n in tree.body if isinstance(n,ast.ClassDef)]
         namespace=dict(Node=FakeNode, Clock=lambda **kw:kw['clock_type'],
                        ClockType=SimpleNamespace(STEADY_TIME='steady'))
