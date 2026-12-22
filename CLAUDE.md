@@ -36,8 +36,8 @@ waypoint logic, navigation), and build everything else from scratch for RoboSub.
   claim as unverified until you have inspected Graey and confirmed it.
 
 ## Graey access
-Graey is reachable over key-based SSH as `ssh sub` (`graey@192.168.8.105` on WiFi, or
-`graey@192.168.2.2` over the tether). Direct SSH is allowed. Props, thrusters and ESC power
+Graey is reachable over key-based SSH as `ssh sub` (`graey@192.***.*.***` on WiFi, or
+`graey@192.***.*.*` over the tether). Direct SSH is allowed. Props, thrusters and ESC power
 may be live while you work, so:
 - Inspecting (logs, status, files, `systemctl status`, `docker ps`) is fine.
 - Never request, store, or echo passwords, tokens, or keys. Don't `cat` files that look like secrets.
