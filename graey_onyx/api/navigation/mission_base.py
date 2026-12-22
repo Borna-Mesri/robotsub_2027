@@ -54,7 +54,7 @@ class MissionBase(Node):
         p = self.declare_parameter
         p('mavlink', 'udpout:127.0.0.1:14553')
         p('dry_run', True)
-        p('navigation_supervised', False)       # true = hold/abort unless dvl_bridge reports navigation_ready
+        p('navigation_supervised', True)        # hold/abort unless dvl_bridge reports navigation_ready
         p('navigation_abort_policy', '')
         p('depth', 1.5)
         p('gate_forward', 4.0)
@@ -71,7 +71,7 @@ class MissionBase(Node):
         # abort on CH7 reads the override instead of the switch and is silently dead
         # for as long as QGC has a joystick connected.
         p('rc_start_channel', 9)                # SE, momentary - cannot be left latched
-        p('rc_abort_channel', 8)               # SA, INVERTED in EdgeTX so down = kill
+        p('rc_abort_channel', 10)              # SA, high = KILL (same switch as kill_switch.kill_channel)
         p('rc_high', 1700)                      # PWM above this counts as pressed
         self.declare_extra_parameters()
 

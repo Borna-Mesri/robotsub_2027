@@ -41,6 +41,11 @@ class TestGatewayPolicy(unittest.TestCase):
         self.assertTrue(self.policy.admit(message(331,197),197,0)[0])
         self.assertFalse(self.policy.admit(message(331,198),198,0)[0])
 
+    def test_navigation_owns_ekf_origin_and_it_must_target_the_cube(self):
+        self.assertTrue(self.policy.admit(message(48,197,target_system=3),197,0)[0])
+        self.assertFalse(self.policy.admit(message(48,198,target_system=3),198,0)[0])
+        self.assertFalse(self.policy.admit(message(48,197,target_system=1),197,0)[0])
+
     def test_emergency_disarm_survives_stale_control(self):
         self.assertTrue(self.policy.admit(message(76,194,command=400,param1=0),194,99)[0])
         self.assertFalse(self.policy.admit(message(76,194,command=400,param1=1),194,99)[0])

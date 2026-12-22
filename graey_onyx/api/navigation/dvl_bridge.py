@@ -11,7 +11,7 @@ Sends nothing unless `enabled` (launch arg odometry_enabled) is true. With it on
   - for up to `dvl_coast_s` after the DVL drops out it coasts on the last velocity
     (quality 40), then stops sending so the Cube's EKF fails over instead of
     trusting a stale position,
-  - SET_GPS_GLOBAL_ORIGIN once if the Cube reports no EKF origin (GUIDED needs one).
+  - SET_GPS_GLOBAL_ORIGIN every 5 s until the Cube reports an EKF origin (GUIDED needs one).
 Status (always published): /graey/navigation/status, JSON.
 """
 import json
@@ -24,6 +24,7 @@ from sensor_msgs.msg import Imu
 from std_msgs.msg import Float32, String
 
 from graey_onyx.api.node_util import run
+from graey_onyx.api.pixhawk.identity import FCU_COMPONENT, FCU_SYSTEM
 from graey_onyx.api.pixhawk.mavlink import Link
 
 G = 9.80665
@@ -140,8 +141,7 @@ class DVLBridge(Node):
         self.zero_samples = []
         self.armed = None
         self.origin_seen = False
-        self.origin_sent = False
-        self.started = time.monotonic()
+        self.origin_sent_at = time.monotonic()        # first send 5 s after start
         self.sending = False
         self.reason = 'starting'
         self.link = Link(self.cfg['mavlink'], 197, self.get_logger(), node=self,
@@ -153,7 +153,6 @@ class DVLBridge(Node):
             self.create_subscription(Float32, self.cfg['sitl_depth_topic'],
                                      lambda m: self.dr.set_depth(time.monotonic(), m.data), 20)
         self.create_timer(0.05, self.tick)
-        self.create_timer(1.0, self.request_streams)
         self.create_timer(0.5, self.publish_status)
         if self.cfg['enabled']:
             self.get_logger().warn('odometry ENABLED: sending ODOMETRY to the Cube')
@@ -170,6 +169,8 @@ class DVLBridge(Node):
             pass
 
     def consume(self, kind, m):
+        if (m.get_srcSystem(), m.get_srcComponent()) != (FCU_SYSTEM, FCU_COMPONENT):
+            return                                 # e.g. the ADS-B heartbeat (system 1)
         now = time.monotonic()
         if kind == 'HEARTBEAT':
             self.armed = bool(m.base_mode & 128)
@@ -190,10 +191,6 @@ class DVLBridge(Node):
             return
         self.dr.set_depth(now, (hpa-self.surface_hpa)*100/(self.cfg['water_density']*G))
 
-    def request_streams(self):
-        for mid in (PRESSURE_IDS[self.cfg['pressure_message']], 49):   # 49 = GPS_GLOBAL_ORIGIN
-            self.link.command(511, mid, 100000)                         # SET_MESSAGE_INTERVAL 10 Hz
-
     def tick(self):
         self.link.drain(self.consume)
         now = time.monotonic()
@@ -203,11 +200,11 @@ class DVLBridge(Node):
             return
         pos, q, vel, rates, quality = out
         self.link.odometry(pos, q, vel, rates, quality=quality)
-        if not self.origin_seen and not self.origin_sent and now-self.started > 5.0:
-            self.link.send('set_gps_global_origin_send', 1,
+        if not self.origin_seen and now-self.origin_sent_at > 5.0:
+            self.link.send('set_gps_global_origin_send', FCU_SYSTEM,
                            int(self.cfg['origin_lat']*1e7), int(self.cfg['origin_lon']*1e7), 0)
-            self.origin_sent = True
-            self.get_logger().info('Cube had no EKF origin: set it to origin_lat/origin_lon')
+            self.origin_sent_at = now
+            self.get_logger().info('Cube reports no EKF origin: sent origin_lat/origin_lon')
 
     def publish_status(self):
         now = time.monotonic()

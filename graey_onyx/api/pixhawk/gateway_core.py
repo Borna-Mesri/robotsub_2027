@@ -53,6 +53,7 @@ class GatewayPolicy:
         if mid==0:return False,'gateway owns component heartbeat'
         if mid in READ_MESSAGES:return True,None
         if mid==331:return (component==197,'odometry belongs to navigation')
+        if mid==48:return (component==197,'EKF origin belongs to navigation')
         if mid in MOTION_MESSAGES:
             # Releasing overrides is always permitted, including after kill.
             if mid==70 and all(getattr(message,'chan%d_raw'%i,65535) in (0,65535,65534) for i in range(1,9)):

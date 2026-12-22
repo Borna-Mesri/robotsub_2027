@@ -43,6 +43,8 @@ nav_ekf_bridge:            # dvl_bridge: DVL + VN-100 + depth -> Cube ODOMETRY (
     origin_lon: 0.0         #   (affects compass declination only)
 waypoint_mission:
   ros__parameters:
+    # Lost navigation mid-mission: drop GUIDED to MANUAL (sub stops driving), never disarm.
+    navigation_abort_policy: pilot_takeover
     # RoboSub waypoint mission (no GPS). Each leg is forward, right, depth in metres,
     # relative to the pose and depth captured at mission start. Use floats (1.0, not 1).
     # TODO(handbook): replace with real task positions once the 2027 handbook is out.
@@ -54,6 +56,8 @@ waypoint_mission:
     state_timeout: 60.0
 robosub_mission:
   ros__parameters:
+    # Lost navigation mid-mission: drop GUIDED to MANUAL (sub stops driving), never disarm.
+    navigation_abort_policy: pilot_takeover
     # RoboSub run built from the 2026 handbook. TODO(handbook): re-check for 2027.
     depth: 1.0              # mission depth below the start depth
     gate_forward: 4.0       # TODO(on site): metres from the start to the gate plane

@@ -64,6 +64,7 @@ colcon build && source install/setup.bash
 ros2 launch graey_onyx core.launch.py                 # kill switch, sensors, navigation
 ros2 launch graey_onyx core.launch.py waypoint_mission_enabled:=true   # + pool waypoint test (dry run)
 ros2 launch graey_onyx core.launch.py robosub_mission_enabled:=true    # + competition run (dry run)
+# Missions wait for navigation_ready from dvl_bridge. On land (no DVL) add navigation_supervised:=false.
 ```
 
 The competition run (`robosub_mission`, settings in `config/graey/params.yaml`) follows the
