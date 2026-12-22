@@ -25,8 +25,10 @@ FCU_RX_KINDS = frozenset({
 # Crusader's telemetry bridge keeps only the newest sample for sensor/state
 # streams.  Ordered protocol traffic must remain lossless: dropping one TUNNEL
 # chunk or PARAM_VALUE reply corrupts the transaction rather than merely
-# skipping an old display sample.
-ORDERED_RX_KINDS = frozenset({'PARAM_VALUE', 'STATUSTEXT', 'TUNNEL'})
+# skipping an old display sample.  HEARTBEAT is ordered too: several systems
+# share the topic, and keeping only the newest let another system's heartbeat
+# hide the Cube's, so the kill switch saw the Cube as stale.
+ORDERED_RX_KINDS = frozenset({'HEARTBEAT', 'PARAM_VALUE', 'STATUSTEXT', 'TUNNEL'})
 
 
 def mav_topic(kind):

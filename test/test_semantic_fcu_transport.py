@@ -31,7 +31,7 @@ class SemanticTransportTests(unittest.TestCase):
         self.assertEqual(topics,{mav_topic('ATTITUDE'),mav_topic('HEARTBEAT')})
         depths={call.args[1]:call.args[3] for call in node.create_subscription.call_args_list}
         self.assertEqual(depths[mav_topic('ATTITUDE')],1)
-        self.assertEqual(depths[mav_topic('HEARTBEAT')],1)
+        self.assertEqual(depths[mav_topic('HEARTBEAT')],20)
 
     def test_undeclared_broad_receive_is_rejected(self):
         _,context=self.fake_ros()
@@ -68,6 +68,17 @@ class SemanticTransportTests(unittest.TestCase):
             transport.receive_kind('TUNNEL',payload('TUNNEL',4))
         seen=[];transport.drain(lambda kind,message:seen.append((kind,message.get_seq())))
         self.assertEqual(seen,[('TUNNEL',3),('TUNNEL',4),('ATTITUDE',2)])
+
+    def test_cube_heartbeat_survives_a_later_heartbeat_from_another_system(self):
+        String,context=self.fake_ros()
+        with context:
+            transport=RosTransport(Mock(),194,255,kinds=('RC_CHANNELS',))
+            for system,component in ((3,1),(1,0)):
+                transport.receive_kind('HEARTBEAT',String(data=json.dumps(dict(
+                    received_monotonic=time.monotonic(),kind='HEARTBEAT',
+                    source_system=system,source_component=component,fields={}))))
+        seen=[];transport.drain(lambda kind,message:seen.append(message.get_srcSystem()))
+        self.assertEqual(seen,[3,1])
 
     def test_message_view_supports_tunnel_payload_fields(self):
         message=SemanticMessage('TUNNEL',43,191,4,dict(
