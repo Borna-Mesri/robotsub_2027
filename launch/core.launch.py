@@ -47,6 +47,7 @@ def generate_launch_description():
         # mission happens to be loaded.
         Node(package=PKG, executable='kill_switch', name='kill_switch', parameters=[config],output='screen', **RESPAWN),
         Node(package=PKG, executable='dvl_node', name='dvl_node', parameters=[config],output='screen', **RESPAWN),
+        Node(package=PKG, executable='led_node', name='led_node', parameters=[config],output='screen', **RESPAWN),
         # Operator removed the temporary yaw correction on 2026-10-11.
         # Retain the separate physical roll mounting transform.
         Node(package=PKG, executable='vn100_node', name='vn100_node',

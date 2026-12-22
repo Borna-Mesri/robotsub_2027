@@ -32,6 +32,7 @@ setup(
             'waypoint_mission = graey_onyx.api.navigation.waypoint_mission:main',
             'robosub_mission = graey_onyx.api.navigation.robosub_mission:main',
             'camera_node = graey_onyx.api.vision.camera_node:main',
+            'led_node = graey_onyx.api.led.led_node:main',
         ],
     },
 )
